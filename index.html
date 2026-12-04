@@ -189,6 +189,7 @@ footer{color:var(--dim);font-size:14px;text-align:center}
 
 <script src="tarot.js"></script>
 <script src="ask.js"></script>
+<script src="roast.js"></script>
 <script>
 {
 const ST=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"],STK="갑을병정무기경신임계";
@@ -378,7 +379,12 @@ function roast(){
   const q=$("t-q").value.trim(),A=lastA;
   let h=`<div class="sec roast fade"><h3>결론</h3><p style="font:900 clamp(22px,3vw,28px)/1.45 'Noto Serif KR',serif;color:#ffd2c8">${esc(A.roast)}</p></div>`;
   h+=sec("왜 그러냐면요",`${q?`“${esc(q)}” — ${A.topic.word?`‘${esc(A.topic.word)}’ 얘기죠. `:""}`:"질문도 안 쓰고 카드부터 뽑으셨네요. "}돌려 말 안 할게요. ${A.body}`,"roast fade");
-  drawn.forEach((c,i)=>{const d=T[c.i];h+=sec(`${POS[i]} · ${d.ko}${c.rev?" (역)":""}`,(c.rev?d.rev:d.up).roast,"roast fade")});
+  drawn.forEach((c,i)=>{const d=T[c.i],o=c.rev?d.rev:d.up,good=d.t[c.rev?1:0]>=1,w=A.topic.word;
+    h+=`<div class="sec roast fade"><h3>${POS[i]} · ${d.ko}${c.rev?" (역방향)":""}</h3><span class="tag">${o.k}</span>
+<p>${SCENE[c.i]}${c.rev?" 근데 이게 거꾸로 나왔어요. 이 카드의 기운이 막혀 있거나 엇나가 있다는 뜻이에요.":""}</p>
+<p>${POS_FRAME[i][good?0:1]}</p>
+<p>${w?`‘${esc(w)}’ 문제에 대입하면요. `:"질문에 대입하면요. "}${o[A.cardKey]} <b>${o.roast}</b></p>
+<p><b>그래서 할 일</b> — ${TODO[c.i][c.rev?1:0]}</p></div>`});
   h+=sec("마지막으로",esc(A.kicker)+"</p><p style=\"color:var(--dim)\">…라고 카드가 그랬어요. 저는 말 전한 것뿐이에요.","roast fade");
   $("t-roast").innerHTML=h;
 }

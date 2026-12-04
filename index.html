@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>달빛 점방</title>
+<meta name="description" content="사주 · 타로 · 오늘의 운세 · 궁합, 재미로 보는 점방">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121319;--panel:#1b1d26;--line:#2e3140;--ink:#efe8da;--dim:#a9a395;--moon:#d9b45a;--wood:#4fae6b;--fire:#e2533f;--earth:#e2b33c;--metal:#d8d6cf;--water:#5b8fd6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+h1{font:900 clamp(34px,5vw,50px)/1.05 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0}
+h1 b{color:var(--moon)}
+.sub{color:var(--dim);margin:6px 0 0;font-size:15px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{font:inherit;font-size:16px;color:var(--dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
+nav button:hover{color:var(--ink);border-color:var(--dim)}
+nav button[aria-selected=true]{background:var(--moon);color:#1a1508;border-color:var(--moon);font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.grid .pic{order:-1}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-size:14px;color:var(--dim);margin:12px 0 5px}
+label:first-child{margin-top:0}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:#0f1015;border:1px solid var(--line);border-radius:9px;padding:10px 12px;width:100%;min-height:44px;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{outline:2px solid var(--moon);outline-offset:1px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.go{margin-top:18px;width:100%;font:700 17px "Gowun Dodum",sans-serif;background:var(--moon);color:#1a1508;border:0;border-radius:10px;padding:13px;cursor:pointer;min-height:48px}
+.go:hover{filter:brightness(1.08)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:400;margin-top:10px}
+.note{font-size:13px;color:var(--dim);margin:10px 0 0}
+h2{font:700 22px/1.2 "Noto Serif KR",serif;margin:0 0 14px}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pl{border:1px solid var(--line);border-radius:12px;padding:12px 6px 10px;text-align:center;background:#16181f}
+.pl .h{font-size:13px;color:var(--dim)}
+.pl .c{font:900 clamp(40px,7vw,68px)/1.1 "Noto Serif KR",serif;margin:4px 0 0}
+.pl .k{font-size:13px;color:var(--dim)}
+.pl.me{border-color:var(--moon)}
+.pl.empty .c{color:var(--line)}
+.five{margin-top:20px;display:grid;gap:8px}
+.five>div{display:grid;grid-template-columns:4.5em minmax(0,1fr) 2.6em;align-items:center;gap:10px;font-size:15px}
+.bar{display:block;height:13px;border-radius:7px;background:#0f1015;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:7px;transition:width .6s}
+.cnt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reading{margin-top:22px;border-top:1px solid var(--line);padding-top:6px;font-size:16.5px;line-height:1.85}
+.reading h3{font:700 17px/1.3 "Noto Serif KR",serif;color:var(--moon);margin:18px 0 4px}
+.reading p{margin:0}
+.reading .wait{color:var(--dim);margin-top:14px}
+.score{font:900 clamp(44px,8vw,64px)/1 "Noto Serif KR",serif;color:var(--moon);margin-top:16px}
+.score small{font-size:18px;color:var(--dim);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,22px);perspective:900px}
+.card{aspect-ratio:3/5;position:relative;transform-style:preserve-3d;transition:transform .8s;cursor:pointer}
+.card.up{transform:rotateY(180deg)}
+.card>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden}
+.card .back{background:#20223a;border:2px solid var(--moon)}
+.card .front{transform:rotateY(180deg);background:#efe8da;border:2px solid var(--moon)}
+.card svg{width:100%;height:100%;display:block}
+.pos{text-align:center;color:var(--dim);font-size:14px;margin-top:8px}
+.pos b{display:block;color:var(--ink);font-size:16px}
+footer{color:var(--dim);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+@media(max-width:480px){.pl .c{font-size:36px}nav button{padding:8px 13px}}
+</style></head><body>
+
+<header class="band"><div class="wrap">
+  <div><h1>달빛 <b>점방</b></h1><p class="sub">사주 · 타로 · 오늘의 운세 · 궁합 — 재미로 보세요</p></div>
+  <nav role="tablist">
+    <button data-t="saju" aria-selected="true">사주</button>
+    <button data-t="tarot">타로</button>
+    <button data-t="today">오늘의 운세</button>
+    <button data-t="match">궁합</button>
+  </nav>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+
+<section id="v-saju" class="grid">
+  <form class="panel" id="f-saju">
+    <label for="s-name">이름 (선택)</label><input id="s-name" placeholder="예: 민주" maxlength="12">
+    <label for="s-date">생년월일 (양력)</label><input id="s-date" type="date" value="1995-03-21" min="1920-01-01" max="2030-12-31" required>
+    <label for="s-time">태어난 시간 (모르면 비워 두기)</label><input id="s-time" type="time" value="14:30">
+    <p class="note">음력 생일은 양력으로 바꿔 넣어 주세요. 절기가 바뀌는 날(매달 4~8일 무렵)에 태어났으면 월주가 하루쯤 어긋날 수 있어요.</p>
+    <button class="go">사주 풀이 보기</button>
+  </form>
+  <div class="pic panel">
+    <h2 id="s-title">명식표</h2>
+    <div class="pillars" id="s-pillars"></div>
+    <div class="five" id="s-five"></div>
+    <div class="reading" id="s-out"></div>
+  </div>
+</section>
+
+<section id="v-tarot" class="grid" hidden>
+  <form class="panel" id="f-tarot">
+    <label for="t-q">무엇이 궁금한가요?</label><input id="t-q" value="올해 안에 이직해도 괜찮을까?" maxlength="60">
+    <p class="note">질문을 마음에 담고 카드를 섞으세요. 메이저 아르카나 22장 중 3장을 과거 · 현재 · 미래로 뽑아요. 카드를 눌러 한 장씩 뒤집어 보세요.</p>
+    <button class="go">카드 섞고 3장 뽑기</button>
+    <button type="button" class="go ghost" id="t-all">한 번에 모두 뒤집기</button>
+  </form>
+  <div class="pic panel">
+    <h2 id="t-title">세 장 펼침</h2>
+    <div class="cards" id="t-cards"></div>
+    <div class="reading" id="t-out"></div>
+  </div>
+</section>
+
+<section id="v-today" class="grid" hidden>
+  <form class="panel" id="f-today">
+    <label for="d-date">생년월일 (양력)</label><input id="d-date" type="date" value="1995-03-21" min="1920-01-01" max="2030-12-31" required>
+    <label for="d-focus">특히 보고 싶은 것</label>
+    <select id="d-focus"><option value="all">전체</option><option value="work">일 · 공부</option><option value="money">돈</option><option value="love">연애</option><option value="health">건강</option><option value="people">인간관계</option></select>
+    <button class="go">오늘 운세 보기</button>
+  </form>
+  <div class="pic panel">
+    <h2 id="d-title">오늘의 운세</h2>
+    <div class="pillars" id="d-pillars" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+    <div class="reading" id="d-out"></div>
+  </div>
+</section>
+
+<section id="v-match" class="grid" hidden>
+  <form class="panel" id="f-match">
+    <label for="m-a">나 · 생년월일 (양력)</label><input id="m-a" type="date" value="1995-03-21" min="1920-01-01" max="2030-12-31" required>
+    <label for="m-b">상대 · 생년월일 (양력)</label><input id="m-b" type="date" value="1993-11-02" min="1920-01-01" max="2030-12-31" required>
+    <button class="go">궁합 보기</button>
+  </form>
+  <div class="pic panel">
+    <h2>두 사람의 명식</h2>
+    <div class="pillars" id="m-pillars"></div>
+    <div class="five" id="m-five"></div>
+    <div class="reading" id="m-out"></div>
+  </div>
+</section>
+
+</div></main>
+<footer class="band">재미로 보는 운세예요. 중요한 결정은 스스로의 판단으로!</footer>
+
+<script>
+{
+const ST=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"],STK="갑을병정무기경신임계";
+const BR=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"],BRK="자축인묘진사오미신유술해";
+const ANI=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+const STE=[0,0,1,1,2,2,3,3,4,4],BRE=[4,2,0,0,2,1,1,2,3,3,2,4];
+const EL=["목","화","토","금","수"],ELH="木火土金水",ELC=["--wood","--fire","--earth","--metal","--water"];
+const TERM=[6,4,6,5,6,6,7,8,8,8,7,7],TK=[11,0,1,2,3,4,5,6,7,8,9,10];
+const $=id=>document.getElementById(id);
+const mod=(a,n)=>((a%n)+n)%n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sec=(t,p)=>`<h3>${t}</h3><p>${p}</p>`;
+function rng(seed){let s=0;for(const ch of seed)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;return n=>{s=s*16807%2147483647;return s%n}}
+
+/* 만세력(간이): 일주는 2000-01-01=戊午 기준, 연주는 입춘(2/4), 월주는 절기 근사일 */
+function pillars(dateStr,timeStr){
+  const [y,m,d]=dateStr.split("-").map(Number);
+  const h=timeStr?Number(timeStr.split(":")[0]):null;
+  const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/864e5)+(h===23?1:0);
+  const di=mod(54+days,60);
+  const sy=(m<2||(m===2&&d<4))?y-1:y;
+  const ys=mod(sy-4,10),yb=mod(sy-4,12);
+  const k=d>=TERM[m-1]?TK[m-1]:TK[mod(m-2,12)];
+  const mb=(k+2)%12,ms=mod((ys%5)*2+2+k,10);
+  const ds=di%10,db=di%12;
+  let hour=null;
+  if(h!==null){const hb=Math.floor((h+1)/2)%12;hour=[mod((ds%5)*2+hb,10),hb]}
+  return {year:[ys,yb],month:[ms,mb],day:[ds,db],hour,ani:ANI[yb]};
+}
+function count(P){const c=[0,0,0,0,0];for(const p of [P.year,P.month,P.day,P.hour]){if(!p)continue;c[STE[p[0]]]++;c[BRE[p[1]]]++}return c}
+/* 오행 관계: b 가 a 에게 무엇인가 */
+function rel(a,b){if(a===b)return "bi";if(b===(a+1)%5)return "sik";if(a===(b+1)%5)return "in";if(b===(a+2)%5)return "jae";return "gwan"}
+function cell(label,p,me,who){
+  if(!p)return `<div class="pl empty"><div class="h">${label}</div><div class="c">?<br>?</div><div class="k">시간 모름</div></div>`;
+  return `<div class="pl${me?" me":""}"><div class="h">${who||""}${label}</div><div class="c"><span style="color:var(${ELC[STE[p[0]]]})">${ST[p[0]]}</span><br><span style="color:var(${ELC[BRE[p[1]]]})">${BR[p[1]]}</span></div><div class="k">${STK[p[0]]}${BRK[p[1]]} · ${EL[STE[p[0]]]}/${EL[BRE[p[1]]]}</div></div>`;
+}
+const drawPillars=(el,P)=>el.innerHTML=cell("시주",P.hour,0)+cell("일주",P.day,1)+cell("월주",P.month,0)+cell("연주",P.year,0);
+function drawFive(el,cs,names){
+  const max=Math.max(4,...cs.flat());
+  el.innerHTML=EL.map((e,i)=>`<div><span>${e}(${ELH[i]})</span><span style="display:grid;gap:3px">${cs.map(c=>`<span class="bar"><i style="width:${c[i]/max*100}%;background:var(${ELC[i]})"></i></span>`).join("")}</span><span class="cnt">${cs.map(c=>c[i]).join("·")}</span></div>`).join("")+(names?`<p class="note" style="margin:2px 0 0">막대 위: ${names[0]} · 아래: ${names[1]}</p>`:"");
+}
+
+/* ── 풀이 문구 ── */
+const DAY=[
+ {n:"갑목(甲木) — 큰 나무",c:"곧게 위로 뻗는 큰 나무처럼 자존심이 강하고 한 번 정한 길은 끝까지 가는 사람이에요. 남에게 기대기보다 앞장서서 끌고 가는 쪽이 편하고, 정의감이 있어서 불공평한 걸 못 참아요.",w:"새로 시작하는 일, 기획하고 이끄는 자리에서 빛나요. 다만 고집이 세다는 말을 듣기 쉬우니 남의 방식도 한 번쯤 들어보면 일이 훨씬 수월해져요.",l:"좋아하면 든든하게 지켜주는 타입이에요. 표현이 서툴러 무뚝뚝해 보일 수 있으니 마음은 말로 꺼내 주세요."},
+ {n:"을목(乙木) — 풀과 덩굴",c:"부드럽게 휘어지지만 결코 꺾이지 않는 풀처럼 적응력과 생활력이 뛰어나요. 사람 사이 분위기를 잘 읽고, 겉으론 순해 보여도 속은 끈질겨요.",w:"사람을 잇고 조율하는 일, 꾸준히 쌓아 가는 일에 강해요. 혼자보다 좋은 파트너와 함께할 때 성과가 커져요.",l:"다정하고 섬세하게 챙겨 주는 연애를 해요. 상대에게 맞추다 지치지 않게 내 마음도 챙기세요."},
+ {n:"병화(丙火) — 한낮의 태양",c:"어디서든 눈에 띄는 밝은 에너지의 사람이에요. 솔직하고 시원시원하며 숨기는 게 없어요. 주변을 환하게 만드는 힘이 있지만 식는 것도 빨라요.",w:"사람 앞에 서는 일, 홍보·영업·발표처럼 드러나는 일에 잘 맞아요. 시작한 일을 끝까지 마무리하는 습관만 들이면 무서울 게 없어요.",l:"좋으면 숨김없이 표현하는 직진형이에요. 열정이 빨리 식지 않게 작은 일상을 함께 쌓아 가세요."},
+ {n:"정화(丁火) — 촛불과 등불",c:"은은하게 주변을 밝히는 촛불처럼 따뜻하고 섬세한 사람이에요. 속정이 깊고 예의가 바르며, 한 가지에 집중하는 힘이 좋아요.",w:"세밀함이 필요한 일, 사람을 돌보거나 가르치는 일, 예술·기획에 재능이 있어요. 혼자 끙끙 앓지 말고 도움을 청하는 연습을 해 보세요.",l:"한 사람에게 깊이 마음을 주는 타입이에요. 서운함을 쌓아두지 말고 그때그때 말하는 게 관계를 지켜요."},
+ {n:"무토(戊土) — 큰 산",c:"묵직한 산처럼 믿음직하고 포용력이 큰 사람이에요. 쉽게 흔들리지 않고 사람들이 자연스럽게 기대 와요. 대신 변화에는 조금 느린 편이에요.",w:"중심을 잡고 관리하는 일, 사람과 돈을 맡는 자리에 잘 맞아요. 결정을 미루다 기회를 놓치지 않게 마감을 정해 두세요.",l:"말보다 행동으로 오래 지켜주는 사랑을 해요. 가끔은 표현을 조금 더 해 주면 상대가 훨씬 안심해요."},
+ {n:"기토(己土) — 기름진 밭",c:"곡식을 길러내는 밭처럼 실속 있고 다정한 사람이에요. 현실 감각이 좋고 사람을 잘 키워 내요. 생각이 많아 걱정을 미리 하는 편이에요.",w:"꼼꼼한 관리, 교육, 살림처럼 차곡차곡 쌓는 일에서 성과가 나요. 걱정의 절반은 일어나지 않으니 일단 해 보는 용기가 필요해요.",l:"상대를 세심하게 챙기는 헌신형이에요. 받는 것도 익숙해지면 관계가 더 편해져요."},
+ {n:"경금(庚金) — 바위와 원석",c:"단단한 쇠처럼 결단력 있고 의리가 강한 사람이에요. 옳고 그름이 분명하고 추진력이 좋아요. 말이 직설적이라 오해를 사기도 해요.",w:"결단과 실행이 필요한 일, 문제를 해결하고 정리하는 일에 강해요. 같은 말도 부드럽게 하면 사람이 따라와요.",l:"내 사람이라 정하면 끝까지 책임지는 의리파예요. 상대의 감정도 한 번 더 물어봐 주세요."},
+ {n:"신금(辛金) — 빛나는 보석",c:"잘 다듬은 보석처럼 감각이 예민하고 깔끔한 사람이에요. 자기 기준이 분명하고 완성도를 중요하게 여겨요. 상처도 잘 받는 섬세함이 있어요.",w:"디자인·분석·품질처럼 정교함이 필요한 일에 재능이 있어요. 완벽하지 않아도 내놓는 연습을 하면 기회가 늘어요.",l:"취향과 기준이 분명한 연애를 해요. 작은 말에도 상처받을 수 있으니 솔직하게 나누는 게 좋아요."},
+ {n:"임수(壬水) — 큰 강과 바다",c:"넓은 바다처럼 생각의 폭이 크고 지혜로운 사람이에요. 자유로운 걸 좋아하고 상황 판단이 빨라요. 한곳에 오래 묶이는 걸 답답해해요.",w:"기획·전략·유통처럼 큰 그림을 보는 일에 잘 맞아요. 아이디어를 끝까지 실행할 동료를 곁에 두면 좋아요.",l:"대화가 잘 통하는 사람에게 끌려요. 자유를 존중해 주는 관계에서 가장 오래가요."},
+ {n:"계수(癸水) — 이슬과 빗물",c:"조용히 스며드는 빗물처럼 감수성이 풍부하고 머리가 좋은 사람이에요. 남의 마음을 잘 알아채고 상상력이 뛰어나요. 걱정이 많아 쉽게 지치기도 해요.",w:"연구·글·상담처럼 깊이 생각하는 일에 강해요. 충분히 쉬어야 실력이 나오는 타입이니 휴식을 일정에 넣어 두세요.",l:"말하지 않아도 알아주는 사람을 원해요. 마음을 먼저 표현하면 좋은 인연이 빨리 와요."}
+];
+const MANY=["나무 기운이 강해 추진력과 고집이 함께 커요. 하고 싶은 게 많을 때 하나씩 마무리하는 습관이 운을 살려요.","불 기운이 강해 열정적이지만 쉽게 달아올랐다 식어요. 충분한 잠과 물, 차분한 취미가 균형을 잡아 줘요.","흙 기운이 강해 든든하지만 생각이 많고 몸이 무거워지기 쉬워요. 가벼운 운동과 새로운 경험이 흐름을 바꿔 줘요.","쇠 기운이 강해 결단은 빠르지만 날카로워 보일 수 있어요. 말을 한 박자 늦추면 사람 운이 좋아져요.","물 기운이 강해 생각이 깊지만 걱정도 많아요. 햇볕을 쬐고 몸을 움직이면 마음이 가벼워져요."];
+const LACK=[["나무","초록색, 식물 키우기, 아침 산책","새 일을 시작할 힘"],["불","빨간색·분홍색, 햇볕, 사람 많은 자리","표현력과 자신감"],["흙","노란색·베이지, 규칙적인 식사, 저축 습관","꾸준함과 안정감"],["쇠","흰색·은색, 정리정돈, 마감 정하기","결단력과 마무리"],["물","검정·남색, 물 자주 마시기, 독서와 휴식","유연함과 지혜"]];
+const Y27={bi:"2027년 정미년은 불 기운이 강한 해예요. 나와 같은 기운이 들어와 자신감이 붙고 동료·친구가 늘어요. 다만 경쟁도 함께 오니 돈 거래와 동업은 신중하게 하세요.",sik:"2027년 정미년은 내 재능을 밖으로 펼치는 해예요. 아이디어·말·작품이 인정받기 쉬우니 미뤄둔 일을 세상에 내놓아 보세요. 말실수만 조심하면 좋아요.",jae:"2027년 정미년은 재물과 성과가 눈에 보이는 해예요. 열심히 한 만큼 돈과 결과가 따라오니 기회를 놓치지 마세요. 욕심을 부리다 무리하지 않는 게 포인트예요.",gwan:"2027년 정미년은 책임과 자리가 커지는 해예요. 승진·이직·시험처럼 평가받는 일이 생기기 쉬워요. 부담이 느껴져도 버티면 한 단계 올라서요.",in:"2027년 정미년은 도움과 배움이 들어오는 해예요. 윗사람·선생님 같은 귀인을 만나기 쉽고 공부·자격증에 좋아요. 받은 도움을 잊지 않으면 운이 오래가요."};
+
+function sajuReading(P,name){
+  const me=STE[P.day[0]],D=DAY[P.day[0]],c=count(P),tot=c.reduce((a,b)=>a+b,0);
+  const mx=c.indexOf(Math.max(...c)),zero=c.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+  const low=zero.length?zero:[c.indexOf(Math.min(...c))];
+  let h=sec(`타고난 성향 · ${D.n}`,(name?esc(name)+"님은 ":"")+D.c);
+  h+=sec("오행의 균형",`여덟 글자 중 ${EL[mx]}(${ELH[mx]}) 기운이 ${c[mx]}개로 가장 많아요${tot<8?" (태어난 시간을 넣으면 더 정확해져요)":""}. ${MANY[mx]} `+(zero.length?`${zero.map(i=>LACK[i][0]).join("·")} 기운이 없어서 ${zero.map(i=>LACK[i][2]).join(", ")}을 일부러 채워 주면 좋아요. 도움 되는 것: ${zero.map(i=>LACK[i][1]).join(" / ")}.`:`부족한 기운은 ${LACK[low[0]][0]}이에요. ${LACK[low[0]][1]}이 도움이 돼요.`));
+  h+=sec("일과 재물",D.w);
+  h+=sec("사람과 연애",D.l);
+  h+=sec("2027년 정미년 흐름",Y27[rel(me,1)]);
+  return h;
+}
+
+/* 오늘의 운세 */
+const TODAY={
+ bi:{t:"나와 같은 기운이 들어오는 날. 자신감이 붙고 사람을 많이 만나요.",work:"동료와 힘을 합치면 일이 빨리 끝나요. 혼자 다 하려 하지 마세요.",money:"지출이 늘기 쉬운 날이에요. 더치페이와 계획된 소비가 답이에요.",love:"친구 같은 편안함이 매력이 되는 날. 같이 걷거나 밥 먹기 좋아요.",health:"활력은 좋지만 무리하기 쉬워요. 운동은 평소만큼만.",people:"경쟁심이 올라올 수 있어요. 한 번 양보하면 더 크게 돌아와요.",x:"고집 대결, 보증, 충동적인 약속"},
+ sik:{t:"내 안의 것을 밖으로 꺼내는 날. 말과 아이디어가 술술 나와요.",work:"기획·보고·발표에 좋아요. 미뤄둔 아이디어를 꺼내 보세요.",money:"재능이 돈으로 이어지는 흐름이에요. 작은 부수입 기회를 살펴보세요.",love:"표현할수록 좋아지는 날. 먼저 연락하고 칭찬을 건네 보세요.",health:"에너지를 많이 쓰니 저녁엔 일찍 쉬어 주세요.",people:"분위기 메이커가 되는 날이에요. 다만 농담의 수위는 조절!",x:"말실수, 윗사람 앞 직언, 과식"},
+ jae:{t:"내가 움직인 만큼 결과가 손에 잡히는 날이에요.",work:"마무리·정산·성과 정리에 좋아요. 끝낼 일부터 끝내세요.",money:"재물운이 좋은 날. 다만 큰 투자보다 확실한 수익을 챙기세요.",love:"현실적인 데이트가 잘 맞아요. 맛집이나 쇼핑 같이 가기 좋아요.",health:"바쁘게 움직이느라 끼니를 거르기 쉬워요. 꼭 챙겨 드세요.",people:"실속 있는 만남이 생겨요. 약속 시간은 꼭 지키세요.",x:"욕심, 무리한 일정, 공짜 제안"},
+ gwan:{t:"책임과 평가가 따라오는 날. 긴장되지만 인정받을 기회예요.",work:"맡은 일을 원칙대로 처리하면 윗사람 눈에 들어요.",money:"정해진 지출이 생기기 쉬워요. 고정비·세금·회비를 점검하세요.",love:"상대에게 기대가 커지는 날. 바라는 건 부드럽게 말해 주세요.",health:"스트레스로 어깨·목이 뭉치기 쉬워요. 스트레칭 필수.",people:"규칙과 예의를 지키면 평판이 올라가요.",x:"지각, 규정 위반, 감정적인 대응"},
+ in:{t:"도움과 배움이 들어오는 날. 귀인이 곁에 있어요.",work:"모르는 건 바로 물어보세요. 오늘은 배우는 만큼 내 것이 돼요.",money:"문서·계약·서류 운이 좋아요. 다만 오늘 큰돈 결정은 하루 더 생각하세요.",love:"따뜻한 위로를 주고받는 날. 고민을 털어놓기 좋아요.",health:"몸이 쉬고 싶다는 신호를 보내요. 충분히 자는 게 최고의 보약.",people:"어른·선배와의 대화에서 힌트를 얻어요.",x:"게으름, 미루기, 남에게만 의지하기"}
+};
+const LUCK={color:["초록","빨강","노랑","흰색","남색"],num:["3, 8","2, 7","5, 10","4, 9","1, 6"],dir:["동쪽","남쪽","가운데(집·회사)","서쪽","북쪽"],item:["나무 소품","따뜻한 차","도자기 컵","은색 액세서리","물 한 병"]};
+const FOCUS={work:"일 · 공부",money:"돈",love:"연애",health:"건강",people:"인간관계"};
+function todayStr(){const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}
+function todayReading(P,T,focus,seed){
+  const me=STE[P.day[0]],r=rel(me,STE[T.day[0]]),R=TODAY[r],pick=rng(seed);
+  const stars=["★★★☆☆","★★★★☆","★★★★★"][{bi:1,sik:1,jae:2,gwan:0,in:2}[r]];
+  const help=[(me+4)%5,me][pick(2)];
+  let h=sec(`오늘의 한마디 · ${stars}`,R.t);
+  const keys=focus==="all"?["work","money","love"]:[focus];
+  for(const k of keys)h+=sec(FOCUS[k],R[k]);
+  h+=sec("조심할 것",R.x+".");
+  h+=sec("행운의 색 · 숫자 · 방향",`${LUCK.color[help]} · ${LUCK.num[help]} · ${LUCK.dir[help]}. 오늘의 행운 아이템은 ${LUCK.item[help]}이에요.`);
+  return h;
+}
+
+/* 궁합 */
+const SIX=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+function matchReading(A,B){
+  const a=STE[A.day[0]],b=STE[B.day[0]],ca=count(A),cb=count(B);
+  let s=72;const good=[],hard=[];
+  if(mod(A.day[0]-B.day[0],10)===5){s+=14;good.push("두 사람의 일간이 천간합으로 묶여 있어요. 처음 만나도 이상하게 끌리고 오래 함께할수록 정이 깊어지는 인연이에요.")}
+  const r=rel(a,b);
+  if(r==="in"||r==="sik"){s+=10;good.push(`일간끼리 서로 살려 주는 상생 관계예요. ${r==="in"?"상대가 나를 받쳐 주고 키워 주는":"내가 상대를 챙기고 북돋아 주는"} 흐름이라 함께 있으면 편안해요.`)}
+  else if(r==="bi"){s+=5;good.push("같은 오행의 일간이라 생각과 취향이 비슷해요. 친구처럼 말이 잘 통해요.");hard.push("둘 다 비슷하게 고집이 세서, 같은 지점에서 동시에 버티면 쉽게 물러서지 않아요.")}
+  else{s-=6;hard.push(`일간끼리 ${r==="jae"?"내가 상대를 누르는":"상대가 나를 누르는"} 상극 관계예요. 한쪽이 주도권을 쥐기 쉬우니 결정은 번갈아 내리는 게 좋아요.`)}
+  const yb=[A.year[1],B.year[1]].sort((x,y)=>x-y);
+  if(SIX.some(p=>p[0]===yb[0]&&p[1]===yb[1])){s+=9;good.push(`${A.ani}띠와 ${B.ani}띠는 육합이에요. 서로 부족한 걸 채워 주는 띠 궁합이에요.`)}
+  else if(yb[0]!==yb[1]&&yb[0]%4===yb[1]%4){s+=6;good.push(`${A.ani}띠와 ${B.ani}띠는 삼합이에요. 함께 목표를 세우면 힘이 배가 돼요.`)}
+  else if(yb[1]-yb[0]===6){s-=9;hard.push(`${A.ani}띠와 ${B.ani}띠는 서로 부딪히는 충(沖) 관계예요. 생활 리듬이 달라 다투기 쉬우니 각자의 시간을 존중해 주세요.`)}
+  else if(yb[0]===yb[1]){s+=3;good.push(`둘 다 ${A.ani}띠라 세대 감각과 관심사가 잘 맞아요.`)}
+  const fill=[];for(let i=0;i<5;i++){if(ca[i]===0&&cb[i]>=2)fill.push(["상대가 나에게",i]);if(cb[i]===0&&ca[i]>=2)fill.push(["내가 상대에게",i])}
+  s+=Math.min(9,fill.length*3);
+  const need=fill.length?fill.map(([w,i])=>`${w} 부족한 ${EL[i]}(${ELH[i]}) 기운을 채워 줘요.`).join(" ")+" 함께 있을 때 서로 모자란 부분이 메워지는 조합이에요.":"두 사람 모두 비슷한 기운에 기대고 있어서, 부족한 부분은 함께 새로운 경험을 쌓으며 채워 가면 좋아요.";
+  s=Math.max(55,Math.min(97,s));
+  const tip=s>=88?"이미 잘 맞는 사이예요. 고마움을 자주 말로 꺼내면 더할 나위 없어요.":s>=76?"좋은 궁합이에요. 다툼이 생기면 그날 안에 풀고 자는 것만 지키세요.":"다른 점이 많은 만큼 배울 것도 많은 사이예요. 상대 방식을 '틀림'이 아니라 '다름'으로 봐 주세요.";
+  if(!hard.length)hard.push("크게 부딪히는 기운은 없어요. 다만 너무 편해서 서로에게 소홀해지지 않게 작은 이벤트를 챙겨 보세요.");
+  return `<div class="score">${s}<small> 점 / 100</small></div>`+sec("잘 맞는 점",good.join(" ")||"특별히 묶이는 합은 없지만, 큰 충돌도 없는 무난한 조합이에요.")+sec("부딪히기 쉬운 점",hard.join(" "))+sec("서로에게 필요한 것",need)+sec("한 줄 조언",tip);
+}
+
+/* 타로 */
+const TAROT=[
+ ["0","바보","fool","새로운 시작, 두려움 없는 도전. 계획보다 설렘이 앞서는 때예요.","준비 없는 무모함. 한 번 더 확인하고 뛰어드세요."],
+ ["I","마법사","magician","가진 재능과 도구가 모두 갖춰졌어요. 지금 실행하면 돼요.","재능을 엉뚱한 데 쓰거나 말만 앞서는 상태. 집중이 필요해요."],
+ ["II","여사제","moon","직감과 조용한 관찰의 때. 답은 이미 마음속에 있어요.","직감을 무시하거나 숨겨진 사실이 있어요. 서두르지 마세요."],
+ ["III","여황제","star","풍요와 결실, 돌봄. 노력한 것이 무르익고 있어요.","지나친 의존이나 게으름. 스스로를 먼저 돌보세요."],
+ ["IV","황제","square","질서와 책임, 확고한 리더십. 원칙을 세우면 길이 열려요.","통제욕이나 고집. 힘을 빼야 일이 풀려요."],
+ ["V","교황","key","전통과 조언, 믿을 만한 멘토. 검증된 방법을 따르세요.","형식에 갇힌 상태. 나만의 방식을 찾아볼 때예요."],
+ ["VI","연인","heart","마음이 통하는 선택과 관계. 진심으로 원하는 쪽을 고르세요.","망설임과 엇갈림. 가치관부터 맞춰 보세요."],
+ ["VII","전차","wheel","강한 추진력과 승리. 목표를 향해 밀고 나가세요.","방향을 잃은 질주. 고삐를 다시 잡으세요."],
+ ["VIII","힘","inf","부드러운 강인함, 인내. 다정함이 결국 이겨요.","자신감 부족이나 감정 폭발. 마음부터 다독이세요."],
+ ["IX","은둔자","lamp","혼자 깊이 생각하는 시간. 내면의 등불을 따르세요.","지나친 고립. 사람들과 다시 연결될 때예요."],
+ ["X","운명의 수레바퀴","wheel","흐름이 바뀌는 전환점. 좋은 쪽으로 돌기 시작해요.","잠시 엇박자. 억지로 돌리지 말고 때를 기다리세요."],
+ ["XI","정의","scale","공정한 판단과 균형. 뿌린 대로 거두는 때예요.","불공평하거나 한쪽으로 기운 상황. 사실을 다시 따져 보세요."],
+ ["XII","매달린 사람","tri","멈춤과 다른 관점. 기다림이 새 답을 줘요.","쓸모없는 희생이나 정체. 이제 움직일 때예요."],
+ ["XIII","죽음","tri","끝과 새 시작. 낡은 것을 보내야 새것이 와요.","변화를 거부하며 붙잡는 상태. 놓아주는 용기가 필요해요."],
+ ["XIV","절제","cup","조화와 균형, 적당함. 천천히 섞일 때 가장 좋아요.","과하거나 치우친 상태. 속도를 조절하세요."],
+ ["XV","악마","star","유혹과 집착. 나를 묶고 있는 게 무엇인지 보세요.","속박에서 벗어나는 중. 나쁜 습관을 끊을 기회예요."],
+ ["XVI","탑","tower","갑작스러운 변화와 깨달음. 무너져야 다시 지어요.","위기를 간신히 피하거나 미루는 중. 근본을 손보세요."],
+ ["XVII","별","star","희망과 회복. 상처가 아물고 꿈이 다시 빛나요.","잠시 희망을 잃은 상태. 작은 목표부터 다시 세우세요."],
+ ["XVIII","달","moon","불안과 혼란, 흐릿한 상황. 겉모습에 속지 마세요.","안개가 걷히는 중. 숨겨졌던 게 드러나요."],
+ ["XIX","태양","sun","성공과 기쁨, 밝은 에너지. 가장 좋은 카드 중 하나예요.","기쁨이 잠시 늦어지는 중. 그래도 결과는 밝아요."],
+ ["XX","심판","sun","부활과 결단, 다시 부르는 소리. 지난 일이 보상받아요.","자기 의심과 미련. 과거를 정리해야 나아가요."],
+ ["XXI","세계","ring","완성과 성취, 한 사이클의 마무리. 원하던 걸 이뤄요.","거의 다 왔지만 마지막 한 조각이 남았어요."]
+];
+const SYM={sun:`<circle cx="60" cy="88" r="20" fill="#e2b33c"/>${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<line x1="${60+Math.cos(a)*26}" y1="${88+Math.sin(a)*26}" x2="${60+Math.cos(a)*36}" y2="${88+Math.sin(a)*36}" stroke="#e2b33c" stroke-width="3" stroke-linecap="round"/>`}).join("")}`,
+ moon:`<circle cx="60" cy="88" r="28" fill="#5b8fd6"/><circle cx="72" cy="80" r="25" fill="#efe8da"/>`,
+ star:`<path d="M60 56 L68 80 L93 80 L73 95 L80 120 L60 105 L40 120 L47 95 L27 80 L52 80Z" fill="#d9b45a"/>`,
+ heart:`<path d="M60 118 C20 90 30 58 60 76 C90 58 100 90 60 118Z" fill="#e2533f"/>`,
+ wheel:`<circle cx="60" cy="88" r="30" fill="none" stroke="#5b8fd6" stroke-width="5"/>${[0,1,2,3].map(i=>{const x=Math.cos(i*Math.PI/4)*30,y=Math.sin(i*Math.PI/4)*30;return `<line x1="${60-x}" y1="${88-y}" x2="${60+x}" y2="${88+y}" stroke="#5b8fd6" stroke-width="3"/>`}).join("")}`,
+ tower:`<rect x="45" y="62" width="30" height="58" fill="#6b6658"/><path d="M40 62 L60 46 L80 62Z" fill="#e2533f"/><path d="M78 40 L66 66 L74 66 L62 90" stroke="#e2b33c" stroke-width="4" fill="none"/>`,
+ scale:`<line x1="60" y1="58" x2="60" y2="118" stroke="#121319" stroke-width="3"/><line x1="32" y1="70" x2="88" y2="70" stroke="#121319" stroke-width="3"/><path d="M22 92 Q32 104 42 92Z M78 92 Q88 104 98 92Z" fill="#d9b45a"/><path d="M32 70 L27 92 M32 70 L37 92 M88 70 L83 92 M88 70 L93 92" stroke="#121319"/>`,
+ cup:`<path d="M40 64 L80 64 Q78 98 60 100 Q42 98 40 64Z" fill="#d9b45a"/><rect x="57" y="100" width="6" height="14" fill="#d9b45a"/><rect x="46" y="114" width="28" height="5" rx="2" fill="#d9b45a"/>`,
+ lamp:`<path d="M48 70 L72 70 L68 104 L52 104Z" fill="#e2b33c"/><circle cx="60" cy="86" r="6" fill="#fff6d8"/><line x1="60" y1="56" x2="60" y2="70" stroke="#121319" stroke-width="3"/>`,
+ key:`<circle cx="60" cy="68" r="12" fill="none" stroke="#d9b45a" stroke-width="5"/><path d="M60 80 L60 120 M60 108 L72 108" stroke="#d9b45a" stroke-width="5"/>`,
+ ring:`<ellipse cx="60" cy="88" rx="26" ry="34" fill="none" stroke="#4fae6b" stroke-width="6"/>`,
+ inf:`<path d="M60 88 C48 70 28 70 28 88 C28 106 48 106 60 88 C72 70 92 70 92 88 C92 106 72 106 60 88Z" fill="none" stroke="#e2533f" stroke-width="5"/>`,
+ tri:`<path d="M60 58 L90 116 L30 116Z" fill="none" stroke="#121319" stroke-width="5"/>`,
+ square:`<rect x="36" y="64" width="48" height="48" fill="#e2533f"/>`,
+ magician:`<path d="M40 88 C40 74 56 74 60 88 C64 102 80 102 80 88 C80 74 64 74 60 88 C56 102 40 102 40 88Z" fill="none" stroke="#d9b45a" stroke-width="5"/>`,
+ fool:`<circle cx="60" cy="80" r="14" fill="#e2b33c"/><path d="M30 118 L60 96 L90 118Z" fill="#4fae6b"/>`};
+const BACK=`<svg viewBox="0 0 120 200" aria-hidden="true"><rect x="8" y="8" width="104" height="184" rx="6" fill="none" stroke="#d9b45a" stroke-width="1.5"/>${[...Array(5)].map((_,i)=>`<circle cx="60" cy="100" r="${12+i*9}" fill="none" stroke="#d9b45a" stroke-opacity="${.75-i*.12}"/>`).join("")}<path d="M60 82 L64 96 L78 100 L64 104 L60 118 L56 104 L42 100 L56 96Z" fill="#d9b45a"/></svg>`;
+const front=c=>`<svg viewBox="0 0 120 200" aria-hidden="true"><rect x="7" y="7" width="106" height="186" rx="6" fill="none" stroke="#121319" stroke-width="1.5"/><text x="60" y="34" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="900" font-size="18" fill="#121319">${c.d[0]}</text><g ${c.rev?'transform="rotate(180 60 88)"':""}>${SYM[c.d[2]]}</g><text x="60" y="160" text-anchor="middle" font-family="Gowun Dodum,sans-serif" font-size="${c.d[1].length>5?11:15}" fill="#121319">${c.d[1]}</text><text x="60" y="180" text-anchor="middle" font-size="11" fill="#7a7466">${c.rev?"역방향":"정방향"}</text></svg>`;
+const POS=["과거","현재","미래"],POSL=["지나온 흐름","지금의 나","앞으로의 흐름"];
+let drawn=[];
+function tarotReading(){
+  if(!drawn.every(c=>c.up)){$("t-out").innerHTML=`<p class="wait">세 장을 모두 뒤집으면 풀이가 나와요. (${drawn.filter(c=>c.up).length}/3)</p>`;return}
+  const q=$("t-q").value.trim();
+  let h=q?`<p class="wait" style="margin-top:14px">질문: ${esc(q)}</p>`:"";
+  drawn.forEach((c,i)=>h+=sec(`${POS[i]} · ${c.d[1]}${c.rev?" (역방향)":""}`,`${POSL[i]}: ${c.rev?c.d[4]:c.d[3]}`));
+  const revs=drawn.filter(c=>c.rev).length,fut=drawn[2];
+  const sum=revs===0?"세 장 모두 정방향이에요. 흐름이 막힘없이 이어지고 있으니 지금 방향 그대로 밀고 나가도 좋아요.":revs===3?"세 장 모두 역방향이에요. 지금은 밀어붙이기보다 잠시 멈추고 정리할 때예요. 막힌 게 풀리면 흐름은 금방 돌아와요.":fut.rev?"과정은 괜찮지만 마지막에 변수가 있어요. 서두르지 말고 한 번 더 점검하면 결과를 지킬 수 있어요.":"중간에 걸림돌이 있었지만 미래 카드가 바로 서 있어요. 지금의 고비만 넘기면 원하는 쪽으로 풀려요.";
+  h+=sec("종합 조언",sum);
+  $("t-out").innerHTML=h;
+}
+function dealt(){
+  $("t-cards").innerHTML=drawn.map((c,i)=>`<div><div class="card${c.up?" up":""}" data-i="${i}" role="button" tabindex="0" aria-label="${POS[i]} 카드 뒤집기"><div class="back">${BACK}</div><div class="front">${front(c)}</div></div><div class="pos"><b>${POS[i]}</b><span>${c.up?c.d[1]+(c.rev?" (역)":""):"눌러서 뒤집기"}</span></div></div>`).join("");
+  document.querySelectorAll(".card").forEach(el=>{const flip=()=>{const c=drawn[el.dataset.i];if(c.up)return;c.up=true;el.classList.add("up");el.nextElementSibling.querySelector("span").textContent=c.d[1]+(c.rev?" (역)":"");tarotReading()};el.onclick=flip;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}}});
+  tarotReading();
+}
+function draw(){const idx=TAROT.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}drawn=idx.slice(0,3).map(i=>({d:TAROT[i],rev:Math.random()<.3,up:false}));dealt()}
+
+/* 입력값 기억(이 기기에서만) */
+function saveIn(){try{localStorage.setItem("fortune-in",JSON.stringify([...document.querySelectorAll("input,select")].map(e=>[e.id,e.value])))}catch(e){}}
+try{for(const [id,v] of JSON.parse(localStorage.getItem("fortune-in")||"[]")){const e=$(id);if(e&&v)e.value=v}}catch(e){}
+const ok=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&+v.slice(0,4)>=1900;
+
+/* 사주 */
+function runSaju(){if(!ok($("s-date").value))return;const P=pillars($("s-date").value,$("s-time").value);drawPillars($("s-pillars"),P);drawFive($("s-five"),[count(P)]);$("s-title").textContent=`명식표 · ${P.ani}띠 · 일간 ${ST[P.day[0]]}${EL[STE[P.day[0]]]}`;$("s-out").innerHTML=sajuReading(P,$("s-name").value.trim())}
+$("f-saju").onsubmit=e=>{e.preventDefault();saveIn();runSaju();if(innerWidth<820)$("s-title").scrollIntoView({behavior:"smooth"})};
+["s-date","s-time"].forEach(id=>$(id).addEventListener("change",runSaju));
+
+/* 타로 */
+$("f-tarot").onsubmit=e=>{e.preventDefault();saveIn();draw()};
+$("t-all").onclick=()=>{drawn.forEach(c=>c.up=true);dealt()};
+
+/* 오늘 */
+function runToday(){if(!ok($("d-date").value))return;const P=pillars($("d-date").value,""),T=pillars(todayStr(),"");
+  $("d-pillars").innerHTML=cell("일간 (나)",P.day,1)+cell("오늘 일진",T.day,0);
+  $("d-title").textContent=`오늘의 운세 · ${todayStr().replace(/-/g,". ")} · ${P.ani}띠`;
+  $("d-out").innerHTML=todayReading(P,T,$("d-focus").value,$("d-date").value+todayStr())}
+$("f-today").onsubmit=e=>{e.preventDefault();saveIn();runToday();if(innerWidth<820)$("d-title").scrollIntoView({behavior:"smooth"})};
+["d-date","d-focus"].forEach(id=>$(id).addEventListener("change",runToday));
+
+/* 궁합 */
+function runMatch(){if(!ok($("m-a").value)||!ok($("m-b").value))return;const A=pillars($("m-a").value,""),B=pillars($("m-b").value,"");
+  $("m-pillars").innerHTML=cell("일주",A.day,1,"나 ")+cell("연주",A.year,0,"나 ")+cell("일주",B.day,1,"상대 ")+cell("연주",B.year,0,"상대 ");
+  drawFive($("m-five"),[count(A),count(B)],["나","상대"]);$("m-out").innerHTML=matchReading(A,B)}
+$("f-match").onsubmit=e=>{e.preventDefault();saveIn();runMatch()};
+["m-a","m-b"].forEach(id=>$(id).addEventListener("change",runMatch));
+
+/* 탭 */
+const tabs=[...document.querySelectorAll("nav button")],V=["saju","tarot","today","match"];
+function show(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));V.forEach(v=>$("v-"+v).hidden=v!==t)}
+tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);try{history.replaceState(null,"","#"+b.dataset.t)}catch(e){}});
+const h=location.hash.slice(1);if(V.includes(h))show(h);
+
+/* 첫 화면: 예시 값으로 결과가 보이게 */
+runSaju();runToday();runMatch();
+drawn=[{d:TAROT[17],rev:false,up:true},{d:TAROT[7],rev:true,up:true},{d:TAROT[19],rev:false,up:false}];dealt();
+}
+</script>
+</body></html>

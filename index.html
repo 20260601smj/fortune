@@ -63,6 +63,9 @@ h2{font:700 clamp(21px,2.4vw,25px)/1.3 "Noto Serif KR",serif;margin:0 0 16px;col
 .pl .h{font-size:14px;color:var(--dim)}
 .pl .c{font:900 clamp(38px,6.5vw,66px)/1.12 "Noto Serif KR",serif;margin:4px 0 2px}
 .pl .k{font-size:13px;color:var(--dim)}
+.pl .tg{font-size:13px;color:var(--silver);min-height:1.5em}
+.pl .jj{font-size:12px;color:var(--dim);margin-top:2px;letter-spacing:1px}
+.st{color:var(--moon);letter-spacing:-1px;white-space:nowrap}
 .pl.me{border-color:rgba(241,230,196,.55);box-shadow:0 0 24px -6px rgba(241,230,196,.35)}
 .pl.empty .c{color:rgba(190,205,240,.18)}
 .five{margin-top:22px;display:grid;gap:9px}
@@ -171,7 +174,10 @@ footer{color:var(--dim);font-size:14px;text-align:center}
     <span class="lab">생년월일</span><div class="df" data-id="s" data-def="1995-03-21"></div>
     <div class="row2"><div><label for="s-time">태어난 시간</label><input id="s-time" type="time" value="14:30"></div><div><label for="s-sex">성별</label><select id="s-sex"><option value="f">여</option><option value="m">남</option></select></div></div>
     <p class="note" style="margin-top:6px">시간을 모르면 비워 두세요. 성별은 대운(10년 운) 계산에 써요.</p>
-    <p class="note">절기가 바뀌는 날(매달 4~8일 무렵)에 태어났으면 월주가 하루쯤 어긋날 수 있어요.</p>
+    <div class="row2"><div><label for="s-place">태어난 곳</label><select id="s-place">
+      <option value="126.98">서울</option><option value="126.70">인천</option><option value="127.01">수원·경기 남부</option><option value="127.73">춘천</option><option value="128.90">강릉</option><option value="127.49">청주</option><option value="127.38">대전</option><option value="127.15">전주</option><option value="126.85">광주</option><option value="128.60">대구</option><option value="129.37">포항</option><option value="129.31">울산</option><option value="129.08">부산</option><option value="128.68">창원</option><option value="126.53">제주</option><option value="off">보정 안 함</option></select></div>
+      <div><label for="s-zi">밤 11시대 출생</label><select id="s-zi"><option value="tong">다음 날로</option><option value="ya">그날로(야자시)</option></select></div></div>
+    <p class="note">태어난 곳의 경도로 실제 해의 시각(진태양시)을 계산해 시주를 정해요. 서머타임·옛 표준시도 자동 반영돼요.</p>
     <button class="go">사주 풀이 보기</button>
   </form>
   <div class="panel">
@@ -231,6 +237,9 @@ footer{color:var(--dim);font-size:14px;text-align:center}
 <script src="tarot.js"></script>
 <script src="ask.js"></script>
 <script src="roast.js"></script>
+<script src="terms.js"></script>
+<script src="manse.js"></script>
+<script src="myeong.js"></script>
 <script src="shinsal.js"></script>
 <script src="saju.js"></script>
 <script>
@@ -295,20 +304,8 @@ function getDate(id){
 }
 
 /* ── 만세력(간이): 일주 2000-01-01=戊午 기준, 연주 입춘(2/4), 월주 절기 근사일 ── */
-function pillars(dateStr,timeStr){
-  const [y,m,d]=dateStr.split("-").map(Number);
-  const h=timeStr?Number(timeStr.split(":")[0]):null;
-  const days=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/864e5)+(h===23?1:0);
-  const di=mod(54+days,60);
-  const sy=(m<2||(m===2&&d<4))?y-1:y;
-  const ys=mod(sy-4,10),yb=mod(sy-4,12);
-  const k=d>=TERM[m-1]?TK[m-1]:TK[mod(m-2,12)];
-  const mb=(k+2)%12,ms=mod((ys%5)*2+2+k,10);
-  const ds=di%10,db=di%12;
-  let hour=null;
-  if(h!==null){const hb=Math.floor((h+1)/2)%12;hour=[mod((ds%5)*2+hb,10),hb]}
-  return {year:[ys,yb],month:[ms,mb],day:[ds,db],hour,ani:ANI[yb]};
-}
+/* 정밀 만세력(manse.js): 실제 입절 시각 + 진태양시. opt 없으면 서울 경도·통자시 */
+function pillars(dateStr,timeStr,opt){const r=MANSE.calc(dateStr,timeStr,opt||{});r.ani=ANI[r.year[1]];return r}
 function count(P){const c=[0,0,0,0,0];for(const p of [P.year,P.month,P.day,P.hour]){if(!p)continue;c[STE[p[0]]]++;c[BRE[p[1]]]++}return c}
 function rel(a,b){if(a===b)return "bi";if(b===(a+1)%5)return "sik";if(a===(b+1)%5)return "in";if(b===(a+2)%5)return "jae";return "gwan"}
 function cell(label,p,me,who){
@@ -431,8 +428,8 @@ document.addEventListener("focusin",e=>{const t=e.target.closest("[data-tip]");t
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tip]");t?showTip(t):hideTip()});
 addEventListener("scroll",hideTip,{passive:true});
 /* 사주 */
-function runSaju(){const s=getDate("s");if(!s)return;const P=pillars(s,$("s-time").value);drawPillars($("s-pillars"),P);drawFive($("s-five"),[count(P)]);$("s-title").textContent=`명식표 · ${P.ani}띠 · 일간 ${ST[P.day[0]]}${EL[STE[P.day[0]]]}`;const K={STE,BRE,EL,ELH,ST,BR,TERM,count,rel,pillars};
-  $("s-out").innerHTML=`<div class="foldbar"><span>항목을 눌러 펼쳐 보세요</span><button type="button" id="s-toggle">모두 펼치기</button></div>`+SAJU.reading({P,K,name:$("s-name").value.trim(),birth:s,male:$("s-sex").value==="m",today:new Date(),esc,sec,fold});
+function runSaju(){const s=getDate("s");if(!s)return;const pl=$("s-place").value,male=$("s-sex").value==="m";const P=pillars(s,$("s-time").value,{lon:pl==="off"?126.98:+pl,solar:pl!=="off",zi:$("s-zi").value});$("s-pillars").innerHTML=SAJU.table(P,MYEONG.analyze(P,male));drawFive($("s-five"),[count(P)]);$("s-title").textContent=`명식표 · ${P.ani}띠 · 일간 ${ST[P.day[0]]}${EL[STE[P.day[0]]]}`;const K={STE,BRE,EL,ELH,ST,BR,TERM,count,rel,pillars};
+  $("s-out").innerHTML=`<div class="foldbar"><span>항목을 눌러 펼쳐 보세요</span><button type="button" id="s-toggle">모두 펼치기</button></div>`+SAJU.reading({P,K,name:$("s-name").value.trim(),birth:s,male,today:new Date(),esc,sec,fold});
   $("s-toggle").onclick=()=>{const all=[...$("s-out").querySelectorAll("details")],open=!all.every(d=>d.open);all.forEach(d=>d.open=open);$("s-toggle").textContent=open?"모두 접기":"모두 펼치기"}}
 $("f-saju").onsubmit=e=>{e.preventDefault();saveIn();runSaju();scrollTo("s-title")};
 $("f-saju").addEventListener("change",runSaju);

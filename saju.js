@@ -114,90 +114,197 @@ const GLOSS = {
  ohaeng:"세상을 이루는 다섯 기운, 나무(木)·불(火)·흙(土)·쇠(金)·물(水)이에요. 사주 여덟 글자는 모두 이 중 하나예요."
 };
 
+/* ── 명리 심화 문장 ── */
+const GYEOK = {
+ "정관격":["원칙과 신용으로 올라가는 사주예요. 규칙을 지키고 책임감이 강해서 조직에서 인정받고, 명예와 체면을 중요하게 여겨요. 정도를 걸을 때 운이 가장 크게 열려요.","공무원 · 대기업 · 관리직 · 법 · 행정 · 교육 행정"],
+ "편관격":["압박 속에서 강해지는 승부사 사주예요. 카리스마와 추진력이 있고 위기를 기회로 바꾸는 힘이 있어요. 대신 스스로를 너무 몰아붙여 지치기 쉬워요.","군경 · 검찰 · 의료 · 스포츠 · 위기관리 · 창업"],
+ "정재격":["성실하게 벌어 차곡차곡 쌓는 사주예요. 현실 감각과 계산이 정확하고 안정적인 수입을 중요하게 여겨요. 한 번 쌓은 건 쉽게 안 무너져요.","금융 · 회계 · 경리 · 유통 · 안정적인 직장 · 자산관리"],
+ "편재격":["크게 벌고 크게 움직이는 사업가 사주예요. 돈 흐름을 읽는 감각과 사람 다루는 수완이 좋아서 판을 키우는 데 강해요. 들어오는 만큼 나가는 것만 관리하면 돼요.","사업 · 영업 · 무역 · 투자 · 부동산 · 유통"],
+ "식신격":["재능을 즐기면서 꾸준히 만들어 내는 사주예요. 여유롭고 먹을 복이 있으며, 한 분야를 깊게 파서 전문가가 돼요. 좋아하는 걸 업으로 삼을 때 가장 잘 풀려요.","요리 · 교육 · 연구 · 제조 · 콘텐츠 · 전문 기술"],
+ "상관격":["말과 재주로 판을 뒤집는 사주예요. 머리 회전이 빠르고 표현력이 뛰어나지만 틀에 갇히는 걸 못 견뎌요. 윗사람과 부딪히는 말만 조심하면 크게 이름을 내요.","방송 · 예술 · 마케팅 · 변호사 · 강사 · 프리랜서"],
+ "정인격":["배움과 인품으로 인정받는 사주예요. 학문·자격과 인연이 깊고, 윗사람의 도움을 받으며 바르게 성장해요. 공부한 만큼 자리가 따라와요.","교육 · 학문 · 연구 · 출판 · 공직 · 상담"],
+ "편인격":["남다른 직관과 특수한 재능의 사주예요. 독창적인 생각과 한 분야를 깊게 파는 집중력이 있지만 쉽게 싫증을 내기도 해요. 남들이 안 하는 분야에서 빛나요.","IT · 기술 · 의료 · 철학 · 디자인 · 특수 분야"],
+ "건록격":["자수성가형 사주예요. 부모 덕보다 내 힘으로 일어서고 독립심과 자존심이 강해요. 남 밑에 오래 있기보다 내 영역을 가질 때 커요.","전문직 · 자영업 · 관리직 · 독립적인 일"],
+ "양인격":["칼날 같은 강한 기운의 사주예요. 승부욕과 결단력이 대단해서 큰 권한을 쥐는 자리에 오르기 쉬워요. 대신 과격함을 다스려야 그 힘이 칼이 아니라 무기가 돼요.","군경 · 외과 의료 · 스포츠 · 법 · 경영자"],
+ "월겁격":["사람과 경쟁 속에서 크는 사주예요. 독립심이 강하고 동료·경쟁자와 부딪히며 실력이 늘어요. 돈 관리와 동업만 조심하면 돼요.","영업 · 스포츠 · 자영업 · 조직 리더"]
+};
+const TGD = {비견:"자존심과 독립심이 강해요. 내 방식대로 해야 직성이 풀리고 남에게 기대기 싫어해요.",겁재:"승부욕과 경쟁심이 강해요. 사람을 잘 모으지만 돈이 새기 쉽고, 지는 걸 못 참아요.",식신:"먹을 복과 여유가 있어요. 하고 싶은 걸 꾸준히 즐기며 결과물을 만들어 내요.",상관:"말솜씨와 재치가 뛰어나요. 비판 정신이 강해서 틀린 걸 보면 말해야 직성이 풀려요.",편재:"통이 크고 사교적이에요. 돈과 사람을 굴리는 감각이 있고 넓게 움직여요.",정재:"꼼꼼하고 성실해요. 계획적으로 쓰고 모으며 확실한 걸 좋아해요.",편관:"책임감과 카리스마가 강해요. 스스로를 몰아붙이는 압박감도 같이 있어요.",정관:"바르고 반듯해요. 규칙·체면·명예를 중요하게 여기고 신뢰를 얻어요.",편인:"직관과 아이디어가 남달라요. 혼자 생각하는 시간이 길고 특이한 분야에 끌려요.",정인:"배우기를 좋아하고 생각이 깊어요. 따뜻하고 인정 많지만 결정이 느릴 수 있어요."};
+const TGKEY = {비견:"독립·자존심",겁재:"경쟁·지출",식신:"재능·여유",상관:"변화·표현",편재:"큰돈·활동",정재:"안정 수입",편관:"압박·도전",정관:"승진·책임",편인:"공부·전환",정인:"도움·문서",["일간(나)"]:"나"};
+const MISS = {bi:"나와 같은 기운(비겁)이 없어서 남의 영향을 많이 받고, 혼자 버티는 힘이 약해요. 믿을 내 편을 꼭 만들어 두세요.",sik:"표현하는 기운(식상)이 없어서 속마음을 꺼내는 게 늦어요. 말하고 기록하는 습관이 운을 열어요.",jae:"재물 기운(재성)이 드러나지 않아 돈 욕심보다 명예·실력을 좇는 편이에요. 돈 관리는 자동이체처럼 시스템으로 하세요.",gwan:"나를 다스리는 기운(관성)이 없어서 규칙·조직에 매이기 싫어해요. 자유로운 일이 맞지만 마감은 스스로 정해야 해요.",in:"돕는 기운(인성)이 없어서 책보다 실전으로 배우는 타입이에요. 쉬는 법을 일부러 익혀야 오래 가요."};
+const UNS = {장생:"새싹처럼 순수하고 배우는 힘이 좋아요. 배우자 덕이 있는 자리예요.",목욕:"감각이 예민하고 멋을 알아요. 연애 감정이 풍부하지만 변덕도 있어요.",관대:"자신감과 의욕이 넘쳐요. 자존심이 세서 배우자와 기싸움이 생길 수 있어요.",건록:"자립심이 강하고 실속 있어요. 스스로 벌어 스스로 서는 기운이에요.",제왕:"기운이 가장 센 자리예요. 리더 기질이 강하지만 배우자 위에 서려 하면 부딪혀요.",쇠:"노련하고 차분해요. 앞에 나서기보다 경험으로 승부해요.",병:"섬세하고 배려심이 깊어요. 몸과 마음의 컨디션 관리가 중요해요.",사:"생각이 깊고 정신적인 것에 끌려요. 한 가지에 깊이 몰두해요.",묘:"모으고 저장하는 힘이 있어요. 알뜰하고 속을 잘 안 보여요.",절:"변화가 많고 새로 시작하는 기운이에요. 인연도 갑자기 왔다 갑자기 바뀌기 쉬워요.",태:"새 생명을 품은 자리예요. 호기심 많고 순수하지만 계획이 자주 바뀌어요.",양:"보살핌을 받는 자리예요. 주변 도움으로 편안하게 자라고 성격이 온화해요."};
+const RELM = {천간합:"두 글자가 손을 잡는 관계예요. 그 자리끼리 정이 깊고 협력하지만, 묶여서 제 역할을 못 하기도 해요.",천간충:"생각과 생각이 정면으로 부딪히는 관계예요. 마음속 갈등이나 의견 충돌로 나타나요.",육합:"둘이 짝처럼 붙는 관계예요. 그 자리끼리 인연이 깊고 서로 끌어 줘요.",충:"정면으로 부딪히는 관계예요. 변동·이동·갈등이 생기지만 정체된 걸 깨는 힘도 돼요.",형:"서로 조이는 관계예요. 구설·수술·법적 문제처럼 다듬어지는 아픔을 겪기 쉽지만, 의료·법·군경 쪽에선 오히려 재능이 돼요.",파:"깨뜨리는 관계예요. 다 된 일이 틀어지거나 관계에 금이 가기 쉬워요.",해:"은근히 해를 끼치는 관계예요. 겉은 괜찮은데 속으로 서운함이 쌓여요.",삼합:"세 글자가 한 기운으로 뭉치는 관계예요. 그 오행이 아주 강해져 사주의 큰 방향을 만들어요.",반합:"두 글자가 한 기운으로 뭉치려는 관계예요. 그 오행 쪽으로 힘이 쏠려요.",방합:"같은 계절 글자 셋이 모인 관계예요. 그 오행이 압도적으로 강해져요."};
+const PAIRM = {"year-month":"집안과 부모·사회생활","year-day":"집안과 나","year-hour":"조상과 자녀","month-day":"부모·직장과 나·배우자","month-hour":"사회생활과 자녀·말년","day-hour":"나·배우자와 자녀"};
+const ROLE = {use:"용신",hee:"희신",han:"한신",gu:"구신",gi:"기신"};
+const ROLE_T = {use:"나를 가장 살리는 기운",hee:"용신을 돕는 좋은 기운",han:"좋지도 나쁘지도 않은 기운",gu:"기신을 돕는, 조심할 기운",gi:"나를 가장 힘들게 하는 기운"};
+const USE = [
+ ["초록 · 청색","동쪽","3 · 8","봄","식물 키우기, 아침 산책, 새로운 공부 시작","교육 · 출판 · 디자인 · 환경 · 의류"],
+ ["빨강 · 주황 · 보라","남쪽","2 · 7","여름","햇볕 쬐기, 사람 많은 자리, 땀 나는 운동, 밝은 조명","방송 · 마케팅 · IT · 뷰티 · 요식"],
+ ["노랑 · 베이지 · 갈색","중앙(사는 곳 근처)","5 · 10","환절기","등산, 흙 만지기, 규칙적인 식사와 생활","부동산 · 건설 · 중개 · 농업 · 관리"],
+ ["흰색 · 은색 · 금색","서쪽","4 · 9","가을","정리정돈, 금속 액세서리, 마감 지키기","금융 · 법 · 엔지니어 · 의료 · 군경"],
+ ["검정 · 남색","북쪽","1 · 6","겨울","물 가까이 가기, 수영, 독서, 충분한 잠","무역 · 유통 · 연구 · 상담 · 여행 · 콘텐츠"]
+];
+const RATE_T = ["","가장 조심할 시기예요. 큰 결정·투자·보증은 피하고 실력을 쌓으며 넘기세요.","기신이 섞여 들어와 버티는 힘이 필요한 시기예요. 무리한 확장보다 지키는 게 이기는 거예요.","좋고 나쁨이 섞인 평범한 시기예요. 내 선택이 결과를 좌우해요.","도움 되는 기운이 들어오는 좋은 시기예요. 노력한 만큼 결과가 붙어요.","용신이 들어오는 최고의 시기예요. 하고 싶은 걸 크게 벌여도 받쳐 줘요."];
+const LV_T = ["내 기운이 아주 약한 사주(극신약)예요. 주변 기운이 압도적이라 혼자 버티기보다 흐름에 올라타고, 좋은 사람·좋은 조직 안에 있을 때 크게 돼요.",
+ "내 기운이 약한 사주(신약)예요. 섬세하고 주변 영향을 많이 받아요. 혼자 다 하려 하면 금방 지치고, 도와주는 사람과 환경이 있을 때 실력이 살아나요.",
+ "내 기운과 바깥 기운이 균형 잡힌 사주(중화)예요. 상황에 따라 앞에 서기도 하고 받쳐 주기도 하는 유연함이 있어요. 큰 굴곡이 적은 대신 스스로 목표를 세워야 크게 올라가요.",
+ "내 기운이 강한 사주(신강)예요. 주관이 뚜렷하고 버티는 힘이 좋아요. 대신 고집으로 밀어붙이다 부딪히기 쉬워서, 힘을 밖으로 쓰는 일(일·운동·표현)을 해야 운이 풀려요.",
+ "내 기운이 아주 강한 사주(극신강)예요. 누구 밑에 있기 어려운 강한 자아를 가졌어요. 그 힘을 한 방향으로 모으면 크게 이루고, 흩어지면 사람과 부딪혀요."];
+
 const pad = n => String(n).padStart(2,"0");
+/* 받침 따라 조사: jo("편인","이에요","예요") */
+const jo = (w, a, b) => { const ch = [...String(w).replace(/<[^>]*>/g,"")].reverse().find(x => /[가-힣]/.test(x)); return w + (ch && (ch.charCodeAt(0)-0xac00)%28 ? a : b); };
+const MSTAR = ["","조심할 달, 큰 결정은 미루기","버티는 달, 무리하지 않기","무난한 달, 하던 대로","순조로운 달, 계획한 일 진행","최고의 달, 밀어붙여도 좋아요"];
 const stars = n => "★".repeat(n) + "☆".repeat(5-n);
 
 function ages(birth, today){
   const [by,bm,bd] = birth.split("-").map(Number), t = today;
   const man = t.getFullYear() - by - ((t.getMonth()+1 < bm || (t.getMonth()+1 === bm && t.getDate() < bd)) ? 1 : 0);
-  return {man, count: t.getFullYear() - by + 1, man27: 2027 - by - 1, man27b: 2027 - by};
+  return {man, count: t.getFullYear() - by + 1, man27: 2027 - by - 1, man27b: 2027 - by, by};
 }
 
-/* 대운: 양남음녀 순행, 음남양녀 역행. 대운수 = 절기까지 날수 ÷ 3 */
-function daeun(birth, P, male, K){
-  const [y,m,d] = birth.split("-").map(Number);
-  const fwd = (P.year[0] % 2 === 0) === male;
-  const b = Date.UTC(y,m-1,d), terms = [];
-  for (let k=-2;k<=2;k++){ const mm = ((m-1+k)%12+12)%12, yy = y + Math.floor((m-1+k)/12); terms.push(Date.UTC(yy,mm,K.TERM[mm])); }
-  let days;
-  if (fwd){ const nx = terms.filter(t => t > b)[0]; days = (nx - b)/864e5; }
-  else { const pv = terms.filter(t => t <= b).pop(); days = (b - pv)/864e5; }
-  const num = Math.min(10, Math.max(1, Math.round(days/3)));
+/* 대운: 양남음녀 순행, 음남양녀 역행. 대운수 = 실제 입절 시각까지 남은(지난) 시간 ÷ 3일 */
+function daeun(P, male){
+  const fwd = (P.year[0] % 2 === 0) === male, st = MANSE.daeunStart(P.meta, fwd);
   let idx = 0; for (let i=0;i<60;i++) if (i%10 === P.month[0] && i%12 === P.month[1]) idx = i;
   const list = [];
-  for (let k=1;k<=8;k++){ const j = ((idx + (fwd?k:-k))%60+60)%60; const startMan = num - 1 + (k-1)*10; list.push({p:[j%10, j%12], from:Math.max(0,startMan), to:startMan+9}); }
-  return {fwd, num, list};
+  for (let k=1;k<=8;k++){ const j = ((idx + (fwd?k:-k))%60+60)%60, from = Math.floor(st.years) + (k-1)*10; list.push({p:[j%10, j%12], from, to:from+9}); }
+  return {fwd, st, list};
+}
+
+/* 명식표(십신·지장간·12운성 포함) */
+function table(P, A, K){
+  const M = MYEONG, L = {hour:"시주", day:"일주", month:"월주", year:"연주"};
+  const ELC = ["--wood","--fire","--earth","--metal","--water"];
+  return ["hour","day","month","year"].map(p => {
+    const x = A.pos.find(q => q.p === p);
+    if (!x) return `<div class="pl empty"><div class="h">${L[p]}</div><div class="tg">&nbsp;</div><div class="c">?<br>?</div><div class="k">시간 모름</div></div>`;
+    return `<div class="pl${p==="day"?" me":""}"><div class="h">${L[p]}</div><div class="tg">${x.ts}</div><div class="c"><span style="color:var(${ELC[M.STE[x.s]]})">${M.ST[x.s]}</span><br><span style="color:var(${ELC[M.BRE[x.b]]})">${M.BR[x.b]}</span></div><div class="tg">${x.tb}</div><div class="k">${M.STK[x.s]}${M.BRK[x.b]} · ${x.un}</div><div class="jj">${x.jj.map(s=>M.ST[s]).join(" ")}</div></div>`;
+  }).join("");
 }
 
 function reading(o){
-  const {P, K, name, birth, male, today, esc, sec, fold} = o;
-  const me = K.STE[P.day[0]], D = DAY[P.day[0]], c = K.count(P), tot = c.reduce((a,b)=>a+b,0);
-  const mx = c.indexOf(Math.max(...c)), mn = c.indexOf(Math.min(...c)), zero = c.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
-  const jae = (me+2)%5, gwan = (me+3)%5, inn = (me+4)%5, sik = (me+1)%5;
-  const self = c[me] + c[inn], str = self >= 5 ? "strong" : self <= 2 ? "weak" : "mid";
-  const A = ages(birth, today), nm = name ? esc(name)+"님" : "이 사주";
-  const lover = male ? jae : gwan;
-  const dw = daeun(birth, P, male, K), now = dw.list.find(x => A.man >= x.from && A.man <= x.to);
+  const {P, K, name, birth, male, today, esc, fold} = o, M = MYEONG;
+  const A = M.analyze(P, male), me = A.E.bi, D = DAY[P.day[0]], c = K.count(P), tot = c.reduce((a,b)=>a+b,0);
+  const mx = c.indexOf(Math.max(...c)), mn = c.indexOf(Math.min(...c));
+  const AG = ages(birth, today), nm = name ? esc(name)+"님" : "이 사주", eun = name ? "은" : "는";
+  const dw = daeun(P, male), now = dw.list.find(x => AG.man >= x.from && AG.man <= x.to);
   const S = window.SINSAL, sal = S.find(P, male), T = (w,k) => S.tip(w, GLOSS[k], esc), chips = keys => keys.map(k => S.chip(k, esc)).join("");
   const relT = r => S.tip(RELN[r], GLOSS[r], esc);
+  const el = e => `${K.EL[e]}(${K.ELH[e]})`, U = A.E[A.use], H = A.E[A.hee], G = A.E[A.gi];
+  const badge = (t, tip, cls) => `<span class="sal ${cls}" tabindex="0" data-tip="${esc(tip)}">${t}</span>`;
+  const lover = male ? "jae" : "gwan", tc = A.tcount, has = (...n) => n.reduce((a,k)=>a+(tc[k]||0),0);
+  const mt = P.meta, sp = mt.hasT ? `${MANSE.kst(mt.utc)} 출생` : "태어난 시간 모름";
 
-  let h = `<div class="sec onel"><span class="tag">한줄평</span><p class="big">“${D.one}”</p><p class="dim">${name?esc(name)+"님 · ":""}${male?"남":"여"} · 만 ${A.man}세 (세는 나이 ${A.count}세) · ${P.ani}띠 · ${K.EL[me]} ${T("일간","il")}${now?` · 지금 ${now.from}~${now.to}세 ${T("대운","daeun")}`:""}</p><div class="sals">${sal.length?chips(sal.map(x=>x.key)):'<span class="dim">특별한 신살이 없는 담백한 사주예요</span>'}</div></div>`;
+  /* 한줄평 */
+  let h = `<div class="sec onel"><span class="tag">한줄평</span><p class="big">“${D.one}”</p><p class="dim">${name?esc(name)+"님 · ":""}${male?"남":"여"} · 만 ${AG.man}세 (세는 나이 ${AG.count}세) · ${P.ani}띠 · ${K.EL[me]} ${T("일간","il")}${now?` · 지금 ${now.from}~${now.to}세 ${T("대운","daeun")}`:""}</p>
+  <div class="sals">${badge(A.gyeok, GYEOK[A.gyeok][0], "mix")}${badge(A.LV, LV_T[A.level], "mix")}${badge("용신 "+K.EL[U], `${el(U)} — ${ROLE_T.use}. ${A.kind}`, "good")}${badge("기신 "+K.EL[G], `${el(G)} — ${ROLE_T.gi}`, "bad")}</div>
+  <div class="sals">${sal.length?chips(sal.map(x=>x.key)):'<span class="dim">특별한 신살이 없는 담백한 사주예요</span>'}</div></div>`;
 
+  /* 명식 정밀 정보 */
+  const corr = mt.hasT && mt.solar ? `<p><b>진태양시 보정</b> — 시계 시각과 실제 해의 위치는 차이가 나요. 출생지 경도(${mt.lon.toFixed(1)}°)와 당시 표준시${mt.off!==9*3600e3?`(UTC+${(mt.off/3600e3).toFixed(1).replace(".0","")}${mt.off>9*3600e3?", 서머타임 적용 시기":""})`:""}를 반영하면 실제 태양시는 <b>${MANSE.hm(mt.lmt)}</b>이에요. 시주·일주는 이 시각으로 정했어요.</p>` : mt.hasT ? `<p>시계 시각 그대로 시주를 정했어요(진태양시 보정 꺼짐).</p>` : `<p>태어난 시간을 모르면 연·월·일 세 기둥(여섯 글자)으로만 봐요. 시주가 빠지면 말년·자녀 쪽 풀이와 강약 판단이 조금 덜 정확해져요.</p>`;
+  h += fold("명식 정밀 정보", "절입 시각 · 진태양시 · 지장간 · 12운성",
+    `<p><b>출생</b> — ${sp}. 이 시점은 <b>${mt.term.name}</b>(${MANSE.kst(mt.term.at)}) 뒤, <b>${mt.next.name}</b>(${MANSE.kst(mt.next.at)}) 전이라 ${M.BR[P.month[1]]}월이에요. 절입 시각은 천문 계산으로 분 단위까지 맞췄어요.</p>${corr}
+    <p><b>십신</b> — 명식표의 글자 위·아래 작은 글씨예요. 일간(나)을 기준으로 다른 글자가 나에게 어떤 존재인지를 열 가지로 나눈 거예요.</p>
+    <p><b>지장간</b> — 지지 속에 숨은 천간이에요(명식표 맨 아래). 겉으로 안 드러난 잠재력과 속마음을 뜻해요.</p>
+    <p><b>12운성</b> — ${A.pos.map(x => `${M.POSK[x.p]}지 ${x.un}`).join(" · ")}. 일간이 각 자리에서 얼마나 힘을 쓰는지를 사람의 일생(장생→제왕→묘→절…)에 빗댄 거예요.</p>`);
+
+  /* 총운 */
   h += fold("총운", "타고난 큰 흐름",
-    `<p>${nm}${name?"은":"는"} ${D.n}의 기운을 타고났어요. ${D.c}</p><p>${STR[str].replace(/\((신강|신약)\)/, m => "("+T(m.slice(1,-1),"strong")+")")}</p><p>여덟 글자 중 <b>${K.EL[mx]}(${K.ELH[mx]}) 기운이 ${c[mx]}개</b>로 가장 많아요${tot<8?" (태어난 시간을 넣으면 더 정확해져요)":""}. ${MANY[mx]}</p>`, true);
+    `<p>${nm}${eun} ${D.n}의 기운을 타고났어요. ${D.c}</p>
+    <p><b>${T(A.LV,"strong")}</b> — ${LV_T[A.level]} (${A.deukryeong?"월지에서 힘을 얻었고(득령)":"태어난 달의 힘은 못 얻었고(실령)"}, ${A.deukji?"앉은 자리도 나를 도와요(득지)":"앉은 자리의 도움은 약해요(실지)"}, ${A.deukse?"주변 글자도 내 편이 많아요(득세)":"주변 글자는 나를 견제하는 쪽이 많아요(실세)"}.)</p>
+    <p><b>격국 · ${A.gyeok}</b> — ${GYEOK[A.gyeok][0]}</p>
+    <p><b>용신 · ${el(U)}</b> — 이 사주의 균형을 잡아 주는 핵심 기운이에요(${A.kind}). 희신은 ${el(H)}, 가장 조심할 기신은 ${jo(el(G),"이에요","예요")}. 대운·세운에서 ${K.EL[U]}·${K.EL[H]} 기운이 들어올 때 일이 잘 풀리고, ${K.EL[G]} 기운이 강할 때 막혀요.${A.johu!==null&&A.johu!==U?` 또 ${A.season==="winter"?"추운 겨울":"더운 여름"}에 태어나 ${el(A.johu)} 기운이 부족하니, 조후(기후 균형)상 ${K.EL[A.johu]}도 함께 챙기면 좋아요.`:""}</p>
+    <p>여덟 글자 중 <b>${el(mx)} 기운이 ${c[mx]}개</b>로 가장 많아요${tot<8?" (시간을 넣으면 더 정확해져요)":""}. ${MANY[mx]}</p>`, true);
 
+  /* 성격 */
+  const top = Object.entries(tc).sort((a,b)=>b[1]-a[1]).filter(([k,v]) => v>=2 && TGD[k]).slice(0,3);
+  const miss = ["bi","sik","jae","gwan","in"].filter(g => !has(...{bi:["비견","겁재"],sik:["식신","상관"],jae:["편재","정재"],gwan:["편관","정관"],in:["편인","정인"]}[g]));
+  h += fold("성격", "장점과 단점 · 십신으로 본 기질",
+    `<p><b>장점</b> — ${D.pro}</p><p><b>단점</b> — ${D.con}</p>
+    ${top.length?`<p><b>두드러진 십신</b> — ${top.map(([k,v])=>`<b>${k}</b>(${v}개): ${TGD[k]}`).join(" ")}</p>`:""}
+    ${miss.length?`<p><b>없는 십신</b> — ${miss.map(g=>MISS[g]).join(" ")}</p>`:"<p>십신 다섯 갈래가 모두 들어 있어 두루 갖춘 성격이에요.</p>"}
+    <p><b>일지 ${A.pos.find(x=>x.p==="day").un}</b> — ${UNS[A.pos.find(x=>x.p==="day").un]}</p>`);
+
+  /* 신살 */
   const posTxt = w => w.map(p => `${S.POS[p][0]}(${S.POS[p][1]})`).join(", ");
   h += fold("신살 · 살과 귀인", sal.length ? `${sal.length}개 · 이름에 마우스를 올리거나 눌러 보세요` : "특별한 살이 없는 사주",
     (sal.length ? sal.map(x => { const I = S.INFO[x.key];
       const extra = x.key === "gongmang" ? x.where.map(p => S.GONG[p]).join(" ") : x.where.map(p => S.POSLINE[p])[0];
       return `<div class="salitem"><p>${S.chip(x.key, esc)}<span class="where">${posTxt(x.where)}</span></p><p>${I.t}</p><p class="dim">${extra}</p></div>`; }).join("")
-      : `<p>도화·역마·홍염 같은 눈에 띄는 살이 없는, 담백하고 무난한 사주예요. 큰 굴곡 없이 내 노력만큼 가는 타입이에요.</p>`)
-    + `<p class="dim" style="margin-top:14px">살(煞)은 무조건 나쁜 게 아니라 '특별히 강한 기운'이에요. 귀인(貴人)은 돕는 기운이고요. 같은 살도 쓰는 방향에 따라 재능이 돼요.${P.hour?"":" 태어난 시간을 넣으면 시주(60세 이후)의 살까지 볼 수 있어요."}</p>`);
+      : `<p>도화·역마·홍염 같은 눈에 띄는 살이 없는, 담백하고 무난한 사주예요.</p>`)
+    + `<p class="dim" style="margin-top:14px">살(煞)은 무조건 나쁜 게 아니라 '특별히 강한 기운'이에요. 귀인(貴人)은 돕는 기운이고요.${P.hour?"":" 태어난 시간을 넣으면 시주(60세 이후)의 살까지 볼 수 있어요."}</p>`);
 
-  h += fold("성격", "장점과 단점",
-    `<p><b>장점</b> — ${D.pro}</p><p><b>단점</b> — ${D.con}</p><p>${c[sik]>=3?"표현하고 만들어 내는 기운이 많아서 재주가 많고 말솜씨가 좋아요. 다만 말이 많아지면 실수도 늘어요.":c[sik]===0?"속마음을 밖으로 꺼내는 기운이 약해서, 생각은 많은데 표현이 늦어요. 일부러 말하고 기록하는 습관이 큰 도움이 돼요.":"생각과 표현의 균형이 적당한 편이에요."}</p>`);
+  /* 합충형파해 */
+  const R = A.rels;
+  h += fold("합 · 충 · 형 · 파 · 해", R.length ? `글자끼리의 관계 ${R.length}개` : "글자끼리 부딪힘이 없는 사주",
+    R.length ? R.map(r => `<div class="salitem"><p>${badge(r.x, RELM[r.t], /충|형|파|해/.test(r.t)?"bad":"good")}<span class="where">${r.at.map(p=>M.POSK[p]+"주").join("·")}${r.at.length===2?` · ${PAIRM[r.at.join("-")]}`:""}</span></p><p>${RELM[r.t]}${r.t==="충"&&r.at.includes("day")?" 특히 일지(배우자 자리)가 충을 맞아 연애·결혼에서 변화가 잦거나 떨어져 지내는 시기가 생기기 쉬워요.":""}${r.t==="충"&&r.at.join("-")==="year-month"?" 연월이 충하면 일찍 고향·부모 곁을 떠나 자립하는 경우가 많아요.":""}${/합/.test(r.t)&&r.at.includes("day")?" 일지가 합을 이뤄 배우자·가까운 사람과 정이 깊어요.":""}</p></div>`).join("")
+      : `<p>원국 안에서 합·충·형·파·해가 없어요. 내부 갈등이 적고 성격이 일관된 대신, 변화의 계기는 주로 대운·세운에서 와요.</p>`);
 
-  h += fold("연애 · 결혼", "어떤 사랑을 하는지",
-    `<p>${D.l}</p><p><b>잘 맞는 사람</b> — ${IDEAL[lover]} (${K.EL[lover]} 기운의 사람)</p><p>${c[lover]===0?"사주에 연인을 뜻하는 기운이 드러나 있지 않아요. 인연이 없는 게 아니라, 기다리기보다 직접 찾아 나설 때 만나는 사주예요.":c[lover]>=3?"연인을 뜻하는 기운이 많아서 인연이 자주 와요. 대신 고르는 눈이 중요해요. 많이 만나는 것보다 잘 고르는 게 숙제예요.":"연인을 뜻하는 기운이 적당히 있어서, 때가 되면 자연스럽게 인연이 이어지는 편이에요."}</p>`);
+  /* 연애 · 결혼 */
+  const spouse = A.pos.find(x=>x.p==="day"), lv = has(...(male?["편재","정재"]:["편관","정관"]));
+  const dayChung = R.some(r => r.t==="충" && r.at.includes("day")), dayHap = R.some(r => /합/.test(r.t) && r.at.includes("day"));
+  h += fold("연애 · 결혼", "배우자궁 · 배우자성",
+    `<p>${D.l}</p>
+    <p><b>배우자 자리(일지 ${M.BR[spouse.b]})</b> — 일지는 배우자가 앉는 자리예요. 여기에 <b>${spouse.tb}</b>${jo(spouse.tb,"이","가").slice(-1)} 있어 ${({비견:"친구 같은 배우자, 동등한 관계를 원해요. 대신 서로 고집이 부딪히기 쉬워요.",겁재:"경쟁하듯 밀고 당기는 관계예요. 배우자와 돈 문제는 선을 분명히 하세요.",식신:"편안하고 다정한 관계를 만들어요. 배우자를 잘 챙기고 함께 먹고 즐기는 게 행복이에요.",상관:"말이 잘 통하는 사람에게 끌리지만, 상대의 단점이 잘 보여 잔소리가 늘기 쉬워요.",편재:"활동적이고 매력 있는 사람과 인연이 있어요. 연애 경험이 다양한 편이에요.",정재:"성실하고 알뜰한 배우자 인연이에요. 안정된 가정을 꾸리는 힘이 있어요.",편관:"카리스마 있는 사람에게 끌려요. 강렬한 연애를 하지만 상대에게 휘둘리지 않게 조심하세요.",정관:"반듯하고 책임감 있는 배우자 인연이에요. 정석적인 연애와 결혼이 잘 맞아요.",편인:"독특하고 정신적인 교감을 원하는 연애예요. 속마음을 잘 안 드러내 오해가 생겨요.",정인:"배려 깊고 나를 아껴 주는 배우자 인연이에요. 다만 상대에게 너무 기대지 않게 하세요."})[spouse.tb]} 12운성은 ${jo(spouse.un,"이에요","예요")} — ${UNS[spouse.un]}</p>
+    <p><b>배우자 별(${male?"재성":"관성"} ${lv}개)</b> — ${lv===0?"연인을 뜻하는 기운이 드러나 있지 않아요. 인연이 없는 게 아니라, 기다리기보다 직접 찾아 나설 때 만나는 사주예요. 배우자 별이 들어오는 대운·세운에 인연이 와요.":lv>=3?"연인을 뜻하는 기운이 많아서 인연이 자주 와요. 많이 만나는 것보다 잘 고르는 게 숙제예요.":"연인을 뜻하는 기운이 적당히 있어서, 때가 되면 자연스럽게 인연이 이어져요."} 잘 맞는 사람은 ${IDEAL[A.E[lover]]} (${K.EL[A.E[lover]]} 기운의 사람).</p>
+    <p>${dayChung?"일지가 충을 맞고 있어 결혼 후에도 변화가 많거나, 주말부부처럼 따로 지내는 기간이 생기기 쉬워요. 늦게 결혼할수록 안정돼요.":dayHap?"일지가 합을 이뤄 배우자와 정이 깊고, 한번 맺은 인연을 오래 지켜요.":"일지가 다른 글자와 크게 부딪히지 않아 결혼 생활이 비교적 안정적인 편이에요."}</p>`);
 
-  h += fold("일 · 직업", "잘 맞는 일과 일하는 방식",
-    `<p>${D.w}</p><p><b>재능이 사는 분야</b> — ${JOBS[mx]}</p><p><b>보완하면 좋은 분야</b> — ${JOBS[mn]}</p><p>${c[gwan]>=2?"직장·조직을 뜻하는 기운이 있어서 회사 안에서 자리를 잡고 올라가는 길이 잘 맞아요.":"조직의 틀보다 내 방식대로 일할 때 힘이 나는 사주예요. 전문직·프리랜서·내 사업도 고려해 보세요."}</p>`);
+  /* 일 · 직업 */
+  h += fold("일 · 직업", "격국으로 본 적성",
+    `<p>${D.w}</p><p><b>${A.gyeok} 적성</b> — ${GYEOK[A.gyeok][1]}</p><p><b>용신(${K.EL[U]})이 사는 분야</b> — ${USE[U][5]}</p>
+    <p>${has("편관","정관")>=2?"직장·조직을 뜻하는 관성이 뚜렷해서 회사 안에서 자리를 잡고 올라가는 길이 잘 맞아요.":has("식신","상관")>=2?"식상이 강해서 기술·말·재능으로 승부하는 일이 맞아요. 조직에 있더라도 내 이름이 걸린 결과물이 있어야 힘이 나요.":has("편재","정재")>=2?"재성이 강해서 돈의 흐름 가까이에 있는 일(영업·사업·금융)에서 실력이 커요.":"조직의 틀보다 내 방식대로 일할 때 힘이 나는 사주예요. 전문직·프리랜서·내 사업도 고려해 보세요."}</p>`);
 
-  h += fold("재물", "돈이 들어오고 나가는 방식",
-    `<p>${D.m}</p><p>${c[jae]===0?"재물을 뜻하는 기운이 사주에 드러나 있지 않아요. 돈이 없다는 게 아니라, 돈을 좇기보다 실력과 이름을 먼저 쌓으면 돈이 따라오는 사주예요.":c[jae]>=3?"재물을 뜻하는 기운이 많아서 돈 들어올 구멍이 여러 개예요. 대신 감당할 그릇(체력·관리)이 받쳐 줘야 지켜져요.":"재물 기운이 적당히 있어서 꾸준히 일하면 꾸준히 모이는 사주예요."}</p>`);
+  /* 재물 */
+  const jw = A.w[A.E.jae], strong = A.level >= 3;
+  h += fold("재물", "재성과 몸의 힘",
+    `<p>${D.m}</p><p>${jw<0.5?"재물을 뜻하는 기운이 거의 없어요. 돈을 좇기보다 실력과 이름을 먼저 쌓으면 돈이 따라오는 사주예요. 재성이 들어오는 해에 크게 벌 기회가 와요.":jw>=3&&!strong?"재물 기운은 많은데 내 몸이 약한 <b>재다신약</b>이에요. 돈 들어올 구멍은 많지만 감당하다 지치기 쉬워요. 혼자 다 굴리지 말고 믿을 사람·시스템에 맡기세요.":jw>=2&&strong?"내 힘도 강하고 재물 기운도 넉넉한 <b>신강재왕</b>이에요. 버는 힘과 지키는 힘을 다 가진 사주라, 판을 키워도 감당해요.":strong?"내 힘은 강한데 재물 기운이 적어요. 경쟁자(비겁)에게 몫을 뺏기지 않게 동업·보증을 조심하면 꾸준히 모여요.":"재물 기운이 적당해서 꾸준히 일하면 꾸준히 모이는 사주예요."}</p>
+    <p>${has("식신","상관")>=1&&jw>=1?"식상이 재성을 낳는 <b>식상생재</b> 흐름이 있어요. 재능·기술·말이 곧 돈이 되는 구조라 부업이나 내 브랜드가 잘 통해요.":""}${has("비견","겁재")>=3?" 비겁이 많아 돈이 사람을 따라 나가요. 빌려주기와 체면 지출만 막아도 확 달라져요.":""}</p>`);
 
-  h += fold("건강", "타고나게 약한 곳",
-    `<p><b>가장 약한 기운: ${K.EL[mn]}</b> — ${HEALTH[mn][0]} 쪽을 챙기세요. ${HEALTH[mn][1]}.</p><p><b>가장 강한 기운: ${K.EL[mx]}</b> — 넘치는 기운도 탈이 나요. ${HEALTH[mx][0]} 쪽에 무리가 오지 않게 하세요.</p><p>${zero.length?`부족한 ${zero.map(i=>LACK[i][0]).join("·")} 기운은 ${zero.map(i=>LACK[i][1]).join(" / ")}로 채워 주세요.`:`부족한 기운은 ${LACK[mn][1]}로 채워 주세요.`}</p>`);
+  /* 건강 */
+  h += fold("건강", "약한 곳과 넘치는 곳",
+    `<p><b>가장 약한 기운: ${K.EL[mn]}</b> — ${HEALTH[mn][0]} 쪽을 챙기세요. ${HEALTH[mn][1]}.</p><p><b>가장 강한 기운: ${K.EL[mx]}</b> — 넘치는 기운도 탈이 나요. ${HEALTH[mx][0]} 쪽에 무리가 오지 않게 하세요.</p><p><b>기신 ${K.EL[G]}</b>이 강한 해(대운·세운)엔 ${HEALTH[G][0]} 쪽 검진을 챙기세요.</p>`);
 
-  h += fold("인간관계", "사람 복과 사람 사이",
-    `<p>${c[me]>=3?"나와 같은 기운이 많아서 친구·동료가 많아요. 대신 경쟁하고 부딪히는 사람도 많고, 돈 문제로 엮이면 탈이 나요.":c[me]<=1?"나와 같은 기운이 적어서 넓은 인맥보다 소수의 깊은 관계가 잘 맞아요. 혼자 다 떠안지 말고 도움을 청하는 연습을 하세요.":"사람과 적당한 거리를 유지할 줄 아는 사주예요."}</p><p>${c[inn]>=2?"나를 돕는 기운이 있어서 윗사람·선배·부모의 덕이 있어요. 받은 도움을 잊지 않으면 복이 길게 가요.":"도와주는 윗사람 복보다는 스스로 길을 만드는 사주예요. 대신 내가 만든 인맥은 오래가요."}</p>`);
+  /* 가족 · 육친 */
+  const kin = (g) => has(...g);
+  h += fold("가족 · 인간관계", "육친으로 본 사람 복",
+    `<p><b>부모</b> — ${kin(["정인","편인"])?`어머니를 뜻하는 인성이 있어 어머니·윗사람의 정과 도움을 받아요.`:"인성이 없어 부모 그늘보다 일찍 자립하는 편이에요."} ${kin(["편재","정재"])?"아버지를 뜻하는 재성도 드러나 있어요.":"아버지를 뜻하는 재성은 약해서 아버지와는 거리감이 있거나 인연이 짧을 수 있어요."}</p>
+    <p><b>형제 · 친구</b> — ${kin(["비견","겁재"])>=3?"비겁이 많아 형제·친구·동료가 많아요. 대신 경쟁하고 부딪히는 사람도 많고, 돈으로 엮이면 탈이 나요.":kin(["비견","겁재"])?"형제·친구와 적당한 거리를 유지하며 지내요.":"비겁이 없어 넓은 인맥보다 소수의 깊은 관계가 잘 맞아요."}</p>
+    <p><b>자녀</b> — ${(male?kin(["편관","정관"]):kin(["식신","상관"]))?`자녀를 뜻하는 ${male?"관성":"식상"}이 있어 자녀와 인연이 있어요.`:`자녀를 뜻하는 ${male?"관성":"식상"}이 원국엔 약해서, 자녀 인연은 그 기운이 들어오는 대운에 와요.`} ${P.hour?`시주(자녀 자리)의 12운성은 ${jo(A.pos.find(x=>x.p==="hour").un,"이에요","예요")}.`:""}</p>
+    <p><b>윗사람 · 귀인</b> — ${sal.some(x=>x.key==="cheoneul")?"천을귀인이 있어 결정적인 순간에 도와주는 사람이 나타나요.":kin(["정인","편인"])>=2?"인성이 있어 선배·스승 덕이 있어요.":"스스로 길을 만드는 사주예요. 대신 내가 만든 인맥은 오래가요."}</p>`);
 
-  const yr = K.rel(me, 1), Y = Y27[yr];
+  /* 2027 신년운세 */
+  const yr = K.rel(me, 1), Y = Y27[yr], r27 = M.rate(A, P, 3, 7);
   let months = "";
   for (let mo=1; mo<=12; mo++){
-    const mp = K.pillars(`2027-${pad(mo)}-15`, ""), r = K.rel(me, K.STE[mp.month[0]]), M = MONTH[r];
-    months += `<li><span class="mo">${mo}월</span><span class="st">${stars(M[1])}</span><span>${M[0]}</span></li>`;
+    const mp = MANSE.calc(`2027-${pad(mo)}-15`, ""), r = M.rate(A, P, mp.month[0], mp.month[1]), rr = K.rel(me, K.STE[mp.month[0]]);
+    months += `<li><span class="mo">${mo}월</span><span class="st">${stars(r.stars)}</span><span>${M.ST[mp.month[0]]}${M.BR[mp.month[1]]} · ${TGKEY[r.ts]} — ${MSTAR[r.stars]}${r.hits.includes("일지충")?" · 이동·변동 주의":""}</span></li>`;
   }
-  h += fold("2027 신년운세", `정미년 · 만 ${A.man27}~${A.man27b}세`,
-    `<p>${Y.t} 올해 들어오는 기운은 나에게 <b>${relT(yr)}</b>이에요.</p>${(() => { const inc = S.incoming(P, 3, 7); return inc.length ? `<p><b>2027년에 작동하는 살</b> — ${chips(inc)}<br>${inc.map(k => S.INFO[k].n+": "+(k==="chung"?S.INFO[k].t:S.INFO[k].t.split(". ")[0]+".")).join(" ")}</p>` : ""; })()}<p><b>연애</b> — ${Y.love}</p><p><b>일</b> — ${Y.work}</p><p><b>돈</b> — ${Y.money}</p><p><b>건강</b> — ${Y.health}</p><p class="dim" style="margin-top:14px">달별 흐름 (양력 기준, 절기에 따라 며칠 차이가 있어요)</p><ul class="months">${months}</ul>`);
+  const inc27 = S.incoming(P, 3, 7);
+  h += fold("2027 신년운세", `정미년 · 만 ${AG.man27}~${AG.man27b}세 · ${stars(r27.stars)}`,
+    `<p><b>총평 ${stars(r27.stars)}</b> — 2027년 丁未는 나에게 천간 <b>${r27.ts}</b>, 지지 <b>${r27.tb}</b>${jo(r27.tb,"이에요","예요").slice(r27.tb.length)}. 丁(화)은 ${ROLE[A.roleOf[1]]}, 未(토)는 ${ROLE[A.roleOf[2]]}이라 ${RATE_T[r27.stars]}</p>
+    <p>${Y.t} 올해 들어오는 기운은 나에게 <b>${relT(yr)}</b>이에요.</p>
+    ${inc27.length?`<p><b>2027년에 작동하는 살</b> — ${chips(inc27)}</p>`:""}
+    <p><b>연애</b> — ${Y.love}</p><p><b>일</b> — ${Y.work}</p><p><b>돈</b> — ${Y.money}</p><p><b>건강</b> — ${Y.health}</p>
+    <p class="dim" style="margin-top:14px">달별 흐름 (용신 기준 별점, 각 달은 절입일부터 바뀌어요)</p><ul class="months">${months}</ul>`);
 
-  h += fold("대운 · 나이별 흐름", `만 ${dw.num-1}세부터 10년마다 바뀌는 큰 운`,
-    `<p>${T("대운","daeun")}은 10년 단위로 바뀌는 인생의 계절이에요. ${nm}${name?"은":"는"} <b>만 ${dw.num-1}세 무렵</b>부터 첫 대운이 시작돼요(${T(dw.fwd?"순행":"역행","dir")}). 대운 아래 붙은 이름표는 그 10년 동안 깨어나는 살이에요.</p><ol class="daeun">${dw.list.map(x => { const r = K.rel(me, K.STE[x.p[0]]), cur = x === now; return `<li class="${cur?"cur":""}"><div class="age">${x.from}~${x.to}세${cur?" · 지금":""}</div><div class="gz">${K.ST[x.p[0]]}${K.BR[x.p[1]]}</div><div><b>${relT(r)}</b><br>${DAEUN[r]}${(() => { const inc = S.incoming(P, x.p[0], x.p[1]); return inc.length ? `<div class="sals">${chips(inc)}</div>` : ""; })()}</div></li>`; }).join("")}</ol>`);
+  /* 연도별 운세 10년 */
+  const y0 = today.getFullYear();
+  h += fold("연도별 운세", `${y0}~${y0+9}년 · 만 나이별`,
+    `<ol class="daeun years">${[...Array(10)].map((_,i) => { const yy = y0+i, s = (yy-4+1000)%10, b = (yy-4+1200)%12, r = M.rate(A, P, s, b), inc = S.incoming(P, s, b);
+      return `<li class="${yy===y0?"cur":""}"><div class="age">${yy}년<br>만 ${yy-AG.by-1}~${yy-AG.by}세</div><div class="gz">${M.ST[s]}${M.BR[b]}</div><div><span class="st">${stars(r.stars)}</span> <b>${r.ts} · ${r.tb}</b> — ${TGKEY[r.ts]}, ${TGKEY[r.tb]}<br>${RATE_T[r.stars]}${r.hits.includes("일지충")?" 일지 충이라 이사·이직·관계 변화가 생기기 쉬워요.":""}${r.hits.includes("일지합")?" 일지와 합이라 좋은 인연·결혼운이 있어요.":""}${inc.length?`<div class="sals">${chips(inc)}</div>`:""}</div></li>`; }).join("")}</ol>`);
 
-  h += fold("오행 보완법", "부족한 기운 채우기",
-    zero.length ? `<p><b>${zero.map(i=>LACK[i][0]).join("·")} 기운이 없어요.</b> ${zero.map(i=>LACK[i][2]).join(", ")}이 약해지기 쉬우니 일부러 채워 주세요.</p><p>도움 되는 것: ${zero.map(i=>LACK[i][1]).join(" / ")}</p>`
-                : `<p>오행이 다 들어 있는 사주예요. 가장 약한 <b>${LACK[mn][0]}</b> 기운만 ${LACK[mn][1]}로 살짝 채워 주면 돼요.</p>`);
+  /* 대운 */
+  h += fold("대운 · 나이별 흐름", `대운수 ${dw.st.num} · 만 ${dw.st.y}세 ${dw.st.mo}개월부터 10년마다`,
+    `<p>${T("대운","daeun")}은 10년 단위로 바뀌는 인생의 계절이에요. ${nm}${eun} 태어난 순간부터 ${dw.fwd?"다음":"지난"} 절기까지의 시간을 계산하면 <b>만 ${dw.st.y}세 ${dw.st.mo}개월</b>에 첫 대운이 시작돼요(${T(dw.fwd?"순행":"역행","dir")}). 별점은 용신 기준이고, 아래 이름표는 그 10년 동안 깨어나는 살이에요.</p>
+    <ol class="daeun">${dw.list.map(x => { const r = M.rate(A, P, x.p[0], x.p[1]), cur = x === now, inc = S.incoming(P, x.p[0], x.p[1]), rr = K.rel(me, K.STE[M.main(x.p[1])]);
+      return `<li class="${cur?"cur":""}"><div class="age">${x.from}~${x.to}세${cur?" · 지금":""}</div><div class="gz">${K.ST[x.p[0]]}${K.BR[x.p[1]]}</div><div><span class="st">${stars(r.stars)}</span> <b>${r.ts} · ${r.tb}</b> · ${r.un}<br>${RATE_T[r.stars]} ${DAEUN[rr]}${r.hits.includes("일지충")?" 일지 충이 겹쳐 생활 터전·배우자 자리에 큰 변화가 와요.":""}${inc.length?`<div class="sals">${chips(inc)}</div>`:""}</div></li>`; }).join("")}</ol>`);
+
+  /* 용신 활용법 */
+  h += fold("용신 활용법", `${K.EL[U]} 기운 채우기`,
+    `<p>이 사주를 살리는 기운은 <b>${el(U)}</b>, 돕는 기운은 <b>${el(H)}</b>${jo(el(H),"이에요","예요").slice(el(H).length)}. 생활에서 ${K.EL[U]} 기운을 가까이 두면 운의 흐름이 부드러워져요.</p>
+    <p><b>색</b> — ${USE[U][0]}<br><b>방향</b> — ${USE[U][1]}<br><b>숫자</b> — ${USE[U][2]}<br><b>잘 풀리는 계절</b> — ${USE[U][3]}<br><b>생활 습관</b> — ${USE[U][4]}<br><b>잘 맞는 분야</b> — ${USE[U][5]}</p>
+    <p><b>멀리할 기운 ${el(G)}</b> — ${USE[G][0]} 계열을 너무 많이 쓰거나, ${USE[G][3]}에 큰 결정을 몰아서 하는 건 피하는 게 좋아요.</p>`);
   return h;
 }
-return {reading, ages};
+return {reading, ages, table, analyze: (P, male) => MYEONG.analyze(P, male)};
 })();

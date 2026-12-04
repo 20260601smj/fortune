@@ -188,6 +188,7 @@ footer{color:var(--dim);font-size:14px;text-align:center}
 <footer class="band">재미로 보는 운세예요. 중요한 결정은 스스로의 판단으로!</footer>
 
 <script src="tarot.js"></script>
+<script src="ask.js"></script>
 <script>
 {
 const ST=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"],STK="갑을병정무기경신임계";
@@ -347,16 +348,15 @@ function matchReading(A,B){
 /* ── 타로 ── */
 const T=window.TAROT,POS=["과거","현재","미래"],POSL=["지나온 흐름이에요.","지금 당신의 자리예요.","이대로 가면 닿을 곳이에요."];
 const img=i=>`tarot/${pad(i)}.jpg`;
-let drawn=[],askStep=0;
-function tarotScore(){return drawn.reduce((s,c,i)=>s+T[c.i].t[c.rev?1:0]*(i===2?1.5:1),0)}
+let drawn=[],askStep=0,lastA=null;
 function tarotReading(){
   const out=$("t-out");
   if(!drawn.every(c=>c.up)){out.innerHTML=`<p class="wait">세 장을 모두 뒤집으면 풀이가 나와요. (${drawn.filter(c=>c.up).length}/3)</p>`;return}
-  const q=$("t-q").value.trim(),topic=TAROT_TOPIC(q),tk=topic==="people"?"gen":topic;
-  let h=`<div class="sec"><span class="tag">질문</span><span class="tag">${TOPIC_KO[topic]}</span><p>${q?esc(q):"전반적인 흐름"}</p></div>`;
+  const q=$("t-q").value.trim(),A=lastA=ASK.answer(q,drawn,T),tk=A.cardKey,tko=A.topic.ko;
+  let h=`<div class="sec"><span class="tag">질문</span><span class="tag">${tko}</span><p>${q?esc(q):"전반적인 흐름"}</p></div>`+sec("질문에 대한 답",esc(A.nice));
   drawn.forEach((c,i)=>{const d=T[c.i],o=c.rev?d.rev:d.up;
-    h+=`<div class="sec tsec"><img src="${img(c.i)}" alt="${d.ko} 카드" class="${c.rev?"rev":""}" loading="lazy"><div><h3>${POS[i]} · ${d.ko} <small style="color:var(--dim);font-family:'Gowun Dodum'">${d.en} · ${c.rev?"역방향":"정방향"}</small></h3><span class="tag">${o.k}</span><p>${POSL[i]} ${o.c}</p><p><b>${TOPIC_KO[topic]}로 보면</b> — ${o[tk]}</p></div></div>`});
-  const sc=tarotScore(),lv=sc>=3?0:sc>=0?1:2,f=T[drawn[2].i],fo=drawn[2].rev?f.rev:f.up;
+    h+=`<div class="sec tsec"><img src="${img(c.i)}" alt="${d.ko} 카드" class="${c.rev?"rev":""}" loading="lazy"><div><h3>${POS[i]} · ${d.ko} <small style="color:var(--dim);font-family:'Gowun Dodum'">${d.en} · ${c.rev?"역방향":"정방향"}</small></h3><span class="tag">${o.k}</span><p>${POSL[i]} ${o.c}</p><p><b>${tko} 쪽으로 보면</b> — ${o[tk]}</p></div></div>`});
+  const lv=A.level,f=T[drawn[2].i],fo=drawn[2].rev?f.rev:f.up;
   const flow=["과거에서 미래로 갈수록 기운이 밝아지는 흐름이에요. 지금 고민하는 쪽으로 움직여도 카드가 받쳐 줘요.","좋은 카드와 걸리는 카드가 섞여 있어요. 결과는 정해져 있지 않고, 지금 어떻게 움직이느냐에 따라 달라져요.","지금은 무리하게 밀기보다 정리하고 다지는 게 먼저인 흐름이에요. 서두르면 꼬이고, 한 박자 쉬면 풀려요."][lv];
   h+=sec("종합 조언",`${flow}</p><p><b>미래 카드 ${f.ko}의 조언</b> — ${fo.gen}`);
   out.innerHTML=h+`<div id="t-ask"></div><div id="t-roast"></div>`;
@@ -375,10 +375,11 @@ function renderAsk(){
   if(a)a.onclick=()=>{askStep=0;renderAsk()};
 }
 function roast(){
-  const q=$("t-q").value.trim(),topic=TAROT_TOPIC(q),sc=tarotScore(),lv=sc>=3?0:sc>=0?1:2;
-  let h=sec("자, 솔직하게 갈게요",`${q?`“${esc(q)}” 이거 물어보셨죠.`:"질문은 안 쓰셨지만 다 알아요."} 카드 세 장 다 깔았으니까 친구로서 돌려 말 안 하고 말할게요. 기분 나빠도 끝까지 들으세요.`,"roast fade");
+  const q=$("t-q").value.trim(),A=lastA;
+  let h=`<div class="sec roast fade"><h3>결론</h3><p style="font:900 clamp(22px,3vw,28px)/1.45 'Noto Serif KR',serif;color:#ffd2c8">${esc(A.roast)}</p></div>`;
+  h+=sec("왜 그러냐면요",`${q?`“${esc(q)}” — ${A.topic.word?`‘${esc(A.topic.word)}’ 얘기죠. `:""}`:"질문도 안 쓰고 카드부터 뽑으셨네요. "}돌려 말 안 할게요. ${A.body}`,"roast fade");
   drawn.forEach((c,i)=>{const d=T[c.i];h+=sec(`${POS[i]} · ${d.ko}${c.rev?" (역)":""}`,(c.rev?d.rev:d.up).roast,"roast fade")});
-  h+=sec("결론",ROAST_VERDICT[topic][lv]+"</p><p style=\"color:var(--dim)\">…라고 카드가 그랬어요. 저는 말 전한 것뿐이에요.","roast fade");
+  h+=sec("마지막으로",esc(A.kicker)+"</p><p style=\"color:var(--dim)\">…라고 카드가 그랬어요. 저는 말 전한 것뿐이에요.","roast fade");
   $("t-roast").innerHTML=h;
 }
 function dealt(){
